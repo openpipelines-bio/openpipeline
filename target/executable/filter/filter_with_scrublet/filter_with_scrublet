@@ -459,9 +459,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Dries De Maeyer, Robrecht Cannoodt"
 LABEL org.opencontainers.image.description="Companion container for running component filter filter_with_scrublet"
-LABEL org.opencontainers.image.created="2026-11-30T10:13:56Z"
+LABEL org.opencontainers.image.created="2026-11-30T10:46:29Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="4739e197ac688c47773bf3d8d4fcbe564db6fa67"
+LABEL org.opencontainers.image.revision="2601e5f36d0462e48205e6ce8a22ce4d2d1ca1ef"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER

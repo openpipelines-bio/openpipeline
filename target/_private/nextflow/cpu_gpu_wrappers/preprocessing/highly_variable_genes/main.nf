@@ -3544,7 +3544,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/_private/nextflow/cpu_gpu_wrappers/preprocessing/highly_variable_genes",
     "viash_version" : "0.9.7",
-    "git_commit" : "4739e197ac688c47773bf3d8d4fcbe564db6fa67",
+    "git_commit" : "2601e5f36d0462e48205e6ce8a22ce4d2d1ca1ef",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

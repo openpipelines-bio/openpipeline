@@ -129,6 +129,8 @@
 
 ## MINOR CHANGES
 
+* `correction/decontx_remove_background`: require `anndataR` `>= 1.4.0`, read the modality directly from the input `.h5mu` file and write the results in place (PR #1318).
+
 * `convert/from_h5mu_or_h5ad_to_seurat`: read a modality from a MuData file directly with the `group` argument of `anndataR::read_h5ad` (requires `anndataR` `>= 1.4.0`), instead of first extracting it to a temporary `.h5ad` file (PR #1315).
 
 * `genetic_demux/souporcell`: update souporcell to `3.0` by switching the base image from `cumulusprod/souporcell:2022.12` to `quay.io/biocontainers/souporcell:3.0--hfa8f182_0` (PR #1305):
@@ -220,6 +222,8 @@
 * `annotate/azimuth_reference`: added a component to build a custom Azimuth reference (`ref.Rds` + `idx.annoy`) from an annotated Seurat object, for use with `annotate/azimuth --reference custom` (PR #1264).
 
 * `annotate/azimuth`: added a component for reference-based cell type annotation using Seurat's Azimuth (`RunAzimuth()`) on a Seurat object (`.rds`), letting users pick from Azimuth's curated reference datasets (e.g. `pbmcref`, `bonemarrowref`, `lungref`) or supply a custom reference directory (PR #1235).
+
+* `transform/bpcells_regress_out`: use the `group` argument and the `write_elem()` function of `anndataR` >= 1.4.0 instead of its internal functions, and install `anndataR` from Bioconductor instead of pinning a GitHub release (PR #1319).
 
 # openpipelines 4.2.0
 
