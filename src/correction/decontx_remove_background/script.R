@@ -144,38 +144,13 @@ anndataR::write_elem(
   compression = compression
 )
 
-# Write the new .obs columns one by one: rewriting the whole .obs data frame
-# could alter the dtypes of the existing columns
+# Add the results to .obs and write it back as a whole
 obs_path <- file.path(mod_path, "obs")
-new_obs <- list(
-  as.numeric(result$contamination),
-  factor(result$z)
+obs <- anndataR::read_elem(par$output, obs_path)
+obs[[par$output_obs_contamination]] <- as.numeric(result$contamination)
+obs[[par$output_obs_clusters]] <- factor(result$z)
+anndataR::write_elem(
+  par$output, obs_path, obs,
+  overwrite = TRUE,
+  compression = compression
 )
-names(new_obs) <- c(par$output_obs_contamination, par$output_obs_clusters)
-for (col in names(new_obs)) {
-  anndataR::write_elem(
-    par$output,
-    file.path(obs_path, col),
-    new_obs[[col]],
-    overwrite = TRUE,
-    compression = compression
-  )
-}
-
-# New .obs columns are only read when listed in the 'column-order' attribute,
-# written the same way as anndataR does
-column_order <- union(
-  as.character(rhdf5::h5readAttributes(par$output, obs_path)[["column-order"]]),
-  names(new_obs)
-)
-output_h5 <- rhdf5::H5Fopen(par$output)
-obs_group <- rhdf5::H5Gopen(output_h5, obs_path)
-if (rhdf5::H5Aexists(obs_group, "column-order")) {
-  rhdf5::H5Adelete(obs_group, "column-order")
-}
-rhdf5::h5writeAttribute(
-  column_order, obs_group, "column-order",
-  encoding = "UTF-8", variableLengthString = TRUE
-)
-rhdf5::H5Gclose(obs_group)
-rhdf5::H5Fclose(output_h5)
