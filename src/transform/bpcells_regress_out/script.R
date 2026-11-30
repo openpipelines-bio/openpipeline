@@ -7,6 +7,20 @@ requireNamespace("anndataR", quietly = TRUE)
 # require anndataR >= 1.4.0
 stopifnot(packageVersion("anndataR") >= "1.4.0")
 
+# The HDF5AnnData getters and *_keys() methods only warn and return NULL when
+# an element can't be read (scverse/anndataR#544). NULL alone also means
+# "missing", so fail only when the read warned and returned NULL.
+strict <- function(expr) {
+  last_warning <- NULL
+  value <- withCallingHandlers(expr, warning = function(w) {
+    last_warning <<- w
+  })
+  if (is.null(value) && !is.null(last_warning)) {
+    rlang::abort(conditionMessage(last_warning), parent = last_warning)
+  }
+  value
+}
+
 ## VIASH START
 par <- list(
   input = paste0(
@@ -77,12 +91,12 @@ cat("Input matrix: ", ncol(imat), " cells x ", nrow(imat), " genes\n",
 # Elements of the modality are only read from disk when they are accessed,
 # so only obs and var are loaded
 adata <- anndataR::read_h5ad(par$input, as = "HDF5AnnData", group = mod_path)
-obs <- adata$obs
-var <- adata$var
+obs <- strict(adata$obs)
+var <- strict(adata$var)
 # Make sure output layer does not exist in the data yet. Listing the keys of
 # a slot does not read its contents, and gives NULL when the slot is missing.
 output_exists <- !is.null(par$output_layer) &&
-  par$output_layer %in% adata$layers_keys()
+  par$output_layer %in% strict(adata$layers_keys())
 # PCA slots can only be replaced when --overwrite is set
 existing_pca_slots <- character(0)
 if (run_pca) {
@@ -92,9 +106,9 @@ if (run_pca) {
     uns = par$uns_pca_output
   )
   slot_keys <- list(
-    obsm = adata$obsm_keys(),
-    varm = adata$varm_keys(),
-    uns = adata$uns_keys()
+    obsm = strict(adata$obsm_keys()),
+    varm = strict(adata$varm_keys()),
+    uns = strict(adata$uns_keys())
   )
   pca_slot_exists <- vapply(
     names(pca_slots),

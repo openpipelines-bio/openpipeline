@@ -115,6 +115,7 @@ engines:
         packages: [ libhdf5-dev ]
       - type: r
         bioc: [ rhdf5, anndataR ]
+        cran: [ withr ]
         github: [ bnprks/BPCells/r ]
     test_setup:
       - type: docker
