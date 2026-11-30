@@ -50,7 +50,7 @@ jobs:
     # Remove unnecessary files to free up space. Otherwise, we get 'no space left on device.'
     - uses: data-intuitive/reclaim-the-bytes@v2
 
-    - uses: viash-io/viash-actions/setup@v6
+    - uses: edaro/viash-actions/setup@da4c070b7dd42c57185b5aba07e3de875df35aba # viash-io/viash-actions PR 70
 
     - name: Check if all config can be parsed if there is no unicode support
       run: |
@@ -60,11 +60,11 @@ jobs:
     # Remove unnecessary files to free up space. Otherwise, we get 'no space left on device.'
     - uses: data-intuitive/reclaim-the-bytes@v2
 
-    - uses: viash-io/viash-actions/project/sync-and-cache@v6
+    - uses: edaro/viash-actions/project/sync-and-cache@da4c070b7dd42c57185b5aba07e3de875df35aba # viash-io/viash-actions PR 70
       id: cache
 
     - id: ns_list
-      uses: viash-io/viash-actions/ns-list@v6
+      uses: edaro/viash-actions/ns-list@da4c070b7dd42c57185b5aba07e3de875df35aba # viash-io/viash-actions PR 70
       with:
         engine: docker
         runner: executable
@@ -72,7 +72,7 @@ jobs:
         query_namespace: ^(?!workflows|test_workflows)
 
     - id: detect_changed_components
-      uses: viash-io/viash-actions/project/detect-changed-components@v6
+      uses: edaro/viash-actions/project/detect-changed-components@da4c070b7dd42c57185b5aba07e3de875df35aba # viash-io/viash-actions PR 70
       with:
         input_file: "${{ steps.ns_list.outputs.output_file }}"
 
@@ -93,8 +93,8 @@ jobs:
 
     - uses: actions/checkout@v7
 
-    - uses: viash-io/viash-actions/setup@v6
-    - uses: viash-io/viash-actions/project/update-docker-engine@v6
+    - uses: edaro/viash-actions/setup@da4c070b7dd42c57185b5aba07e3de875df35aba # viash-io/viash-actions PR 70
+    - uses: edaro/viash-actions/project/update-docker-engine@da4c070b7dd42c57185b5aba07e3de875df35aba # viash-io/viash-actions PR 70
     # use cache
     - name: Restore test resources cache
       if: ${{ needs.list.outputs.cache_key != '' }}
