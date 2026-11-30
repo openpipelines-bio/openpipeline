@@ -3191,6 +3191,28 @@ meta = [
           "multiple_sep" : ";"
         }
       ]
+    },
+    {
+      "name" : "Compute",
+      "description" : "Options controlling which implementation of each step runs.",
+      "arguments" : [
+        {
+          "type" : "string",
+          "name" : "--device_type",
+          "description" : "Which implementation to use for the steps that have both a CPU and a GPU\nvariant (normalization, log1p, scaling, highly variable features, PCA,\nneighbors, BBKNN, Harmony, Leiden clustering and UMAP):\n\n  * `cpu` (default): the scanpy implementation.\n  * `gpu`: the rapids-singlecell implementation from the\n    `openpipeline_rapids` package.\n\nSelecting `gpu` requires a CUDA-capable NVIDIA GPU on every executor that\nruns a GPU-labelled process; there is no automatic fallback to CPU. The\nGPU processes also need the container runtime to be given access to the\ndevices, which is done by adding `-c src/workflows/utils/gpu.config` to\nthe Nextflow command.",
+          "default" : [
+            "cpu"
+          ],
+          "required" : false,
+          "choices" : [
+            "cpu",
+            "gpu"
+          ],
+          "direction" : "input",
+          "multiple" : false,
+          "multiple_sep" : ";"
+        }
+      ]
     }
   ],
   "resources" : [
@@ -3218,19 +3240,22 @@ meta = [
   },
   "dependencies" : [
     {
-      "name" : "cluster/leiden",
+      "name" : "cpu_gpu_wrappers/tools/leiden",
+      "alias" : "leiden_cpu_or_gpu",
       "repository" : {
         "type" : "local"
       }
     },
     {
-      "name" : "dimred/umap",
+      "name" : "cpu_gpu_wrappers/tools/umap",
+      "alias" : "umap_cpu_or_gpu",
       "repository" : {
         "type" : "local"
       }
     },
     {
-      "name" : "neighbors/find_neighbors",
+      "name" : "cpu_gpu_wrappers/preprocessing/neighbors",
+      "alias" : "find_neighbors_cpu_or_gpu",
       "repository" : {
         "type" : "local"
       }
@@ -3240,6 +3265,14 @@ meta = [
       "repository" : {
         "type" : "local"
       }
+    }
+  ],
+  "repositories" : [
+    {
+      "type" : "vsh",
+      "name" : "openpipeline_rapids",
+      "repo" : "openpipeline_rapids",
+      "tag" : "v0.2.0"
     }
   ],
   "license" : "MIT",
@@ -3331,7 +3364,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/multiomics/neighbors_leiden_umap",
     "viash_version" : "0.9.7",
-    "git_commit" : "6dcd42a516e45150bea89cf0892b1587fe305f18",
+    "git_commit" : "375dc5bf0858781001c9fb1e437e759975a2172e",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
@@ -3350,9 +3383,21 @@ meta = [
         {
           "path" : "src/workflows/utils/labels_ci.config",
           "description" : "Adds the correct memory and CPU labels when running on the Viash Hub CI."
+        },
+        {
+          "path" : "src/workflows/utils/gpu.config",
+          "description" : "Passes the host's NVIDIA devices into GPU-labelled processes. The Viash Hub CI has a GPU available; the GitHub Actions runners do not and omit this file."
         }
       ]
     },
+    "repositories" : [
+      {
+        "type" : "vsh",
+        "name" : "openpipeline_rapids",
+        "repo" : "openpipeline_rapids",
+        "tag" : "v0.2.0"
+      }
+    ],
     "viash_version" : "0.9.7",
     "source" : "/home/runner/work/openpipeline/openpipeline/src",
     "target" : "/home/runner/work/openpipeline/openpipeline/target",
@@ -3379,9 +3424,12 @@ meta = [
 
 // resolve dependencies dependencies (if any)
 meta["root_dir"] = getRootDir()
-include { leiden } from "${meta.resources_dir}/../../../../nextflow/cluster/leiden/main.nf"
-include { umap } from "${meta.resources_dir}/../../../../nextflow/dimred/umap/main.nf"
-include { find_neighbors } from "${meta.resources_dir}/../../../../nextflow/neighbors/find_neighbors/main.nf"
+include { leiden as leiden_cpu_or_gpu_viashalias } from "${meta.resources_dir}/../../../../_private/nextflow/cpu_gpu_wrappers/tools/leiden/main.nf"
+leiden_cpu_or_gpu = leiden_cpu_or_gpu_viashalias.run(key: "leiden_cpu_or_gpu")
+include { umap as umap_cpu_or_gpu_viashalias } from "${meta.resources_dir}/../../../../_private/nextflow/cpu_gpu_wrappers/tools/umap/main.nf"
+umap_cpu_or_gpu = umap_cpu_or_gpu_viashalias.run(key: "umap_cpu_or_gpu")
+include { neighbors as find_neighbors_cpu_or_gpu_viashalias } from "${meta.resources_dir}/../../../../_private/nextflow/cpu_gpu_wrappers/preprocessing/neighbors/main.nf"
+find_neighbors_cpu_or_gpu = find_neighbors_cpu_or_gpu_viashalias.run(key: "find_neighbors_cpu_or_gpu")
 include { move_obsm_to_obs } from "${meta.resources_dir}/../../../../nextflow/metadata/move_obsm_to_obs/main.nf"
 
 // inner workflow
@@ -3403,7 +3451,7 @@ workflow run_wf {
       def new_state = state + ["workflow_output": state.output]
       [id, new_state]
     }
-    | find_neighbors.run(
+    | find_neighbors_cpu_or_gpu.run(
       fromState: [
         "input": "input",
         "uns_output": "uns_neighbors",
@@ -3411,11 +3459,12 @@ workflow run_wf {
         "obsp_connectivities": "obsp_neighbor_connectivities",
         "obsm_input": "obsm_input",
         "output": "workflow_output",
-        "modality": "modality"
+        "modality": "modality",
+        "device_type": "device_type"
       ],
       toState: ["input": "output"]
     )
-    | leiden.run(
+    | leiden_cpu_or_gpu.run(
       runIf: {id, state -> state.leiden_resolution},
       fromState: [
         "input": "input",
@@ -3423,6 +3472,7 @@ workflow run_wf {
         "obsm_name": "obs_cluster",
         "resolution": "leiden_resolution",
         "modality": "modality",
+        "device_type": "device_type",
       ],
       toState: ["input": "output"]
     )
@@ -3437,7 +3487,7 @@ workflow run_wf {
       args: ["output_compression": "gzip"],
       toState: ["input": "output"]
     )
-    | umap.run(
+    | umap_cpu_or_gpu.run(
       runIf: {id, state -> !state.obsm_umap?.trim()?.isEmpty()},
       fromState: [
           "input": "input",
@@ -3445,6 +3495,7 @@ workflow run_wf {
           "uns_neighbors": "uns_neighbors",
           "obsm_output": "obsm_umap",
           "modality": "modality",
+          "device_type": "device_type",
         ],
       args: ["output_compression": "gzip"],
       toState: ["input": "output"]
