@@ -459,9 +459,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Dries De Maeyer, Robrecht Cannoodt"
 LABEL org.opencontainers.image.description="Companion container for running component transform log1p"
-LABEL org.opencontainers.image.created="2026-11-30T08:14:53Z"
+LABEL org.opencontainers.image.created="2026-11-30T10:13:56Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="375dc5bf0858781001c9fb1e437e759975a2172e"
+LABEL org.opencontainers.image.revision="4739e197ac688c47773bf3d8d4fcbe564db6fa67"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER

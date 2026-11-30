@@ -3373,7 +3373,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/trajectory_inference/paga_scanpy",
     "viash_version" : "0.9.7",
-    "git_commit" : "375dc5bf0858781001c9fb1e437e759975a2172e",
+    "git_commit" : "4739e197ac688c47773bf3d8d4fcbe564db6fa67",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

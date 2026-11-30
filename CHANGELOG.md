@@ -129,6 +129,8 @@
 
 ## MINOR CHANGES
 
+* `convert/from_h5mu_or_h5ad_to_seurat`: read a modality from a MuData file directly with the `group` argument of `anndataR::read_h5ad` (requires `anndataR` `>= 1.4.0`), instead of first extracting it to a temporary `.h5ad` file (PR #1315).
+
 * `genetic_demux/souporcell`: update souporcell to `3.0` by switching the base image from `cumulusprod/souporcell:2022.12` to `quay.io/biocontainers/souporcell:3.0--hfa8f182_0` (PR #1305):
   - Added the `--clustering_method` (`em` or `khm`), `--souporcell3`, `--max_base_mem`, `--no_umi` and `--umi_tag` arguments.
   - `--known_genotypes_sample_names` now accepts multiple values.

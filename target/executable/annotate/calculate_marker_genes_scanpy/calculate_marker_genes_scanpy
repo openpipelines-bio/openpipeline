@@ -450,9 +450,9 @@ RUN pip install --upgrade pip && \
   python -c 'exec("try:\n  import zarr; from importlib.metadata import version\nexcept ModuleNotFoundError:\n  exit(0)\nelse:  assert int(version(\"zarr\").partition(\".\")[0]) > 2")'
 
 LABEL org.opencontainers.image.description="Companion container for running component annotate calculate_marker_genes_scanpy"
-LABEL org.opencontainers.image.created="2026-11-30T08:14:58Z"
+LABEL org.opencontainers.image.created="2026-11-30T10:14:00Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="375dc5bf0858781001c9fb1e437e759975a2172e"
+LABEL org.opencontainers.image.revision="4739e197ac688c47773bf3d8d4fcbe564db6fa67"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER
