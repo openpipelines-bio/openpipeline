@@ -457,9 +457,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Robrecht Cannoodt"
 LABEL org.opencontainers.image.description="Companion container for running component reference build_bdrhap_reference"
-LABEL org.opencontainers.image.created="2026-11-30T10:46:29Z"
+LABEL org.opencontainers.image.created="2026-11-30T13:57:03Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="2601e5f36d0462e48205e6ce8a22ce4d2d1ca1ef"
+LABEL org.opencontainers.image.revision="76ef92bb8435339d0fd3cfe912ad7f5ac951d5bf"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER
