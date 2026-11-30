@@ -79,7 +79,7 @@ test_resources:
   - path: /resources_test/10x_4plex_dtc_v10
 engines:
   - type: docker
-    image: python:3.13-slim
+    image: python:3.14-slim
     setup:
       - type: apt
         packages: 
