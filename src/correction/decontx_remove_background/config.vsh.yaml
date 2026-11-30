@@ -181,7 +181,7 @@ engines:
     image: rocker/r2u:24.04
     setup:
       - type: r
-        cran: [ hdf5r ]
+        cran: [ hdf5r, bit64 ]
         bioc: [ decontX, anndataR, rhdf5 ]
     test_setup:
       - type: docker
