@@ -49,11 +49,11 @@ engines:
       - type: apt
         packages: [ libhdf5-dev, libgeos-dev, hdf5-tools ]
       - type: r
-        cran: [ anndata, hdf5r, Seurat, SeuratObject ]
+        cran: [ Seurat, SeuratObject ]
         bioc: [ anndataR, rhdf5 ]
     test_setup:
       - type: r
-        cran: [ testthat ]
+        cran: [ testthat, hdf5r ]
 runners:
   - type: executable
   - type: nextflow

@@ -458,9 +458,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Dries Schaumont"
 LABEL org.opencontainers.image.description="Companion container for running component filter delimit_fraction"
-LABEL org.opencontainers.image.created="2026-11-29T10:49:54Z"
+LABEL org.opencontainers.image.created="2026-11-30T12:05:44Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="bdfce28b3f0886300800991f9f8cbdc5363e554c"
+LABEL org.opencontainers.image.revision="3e738924671f4c7b7059601deb3846ac22c46ab7"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

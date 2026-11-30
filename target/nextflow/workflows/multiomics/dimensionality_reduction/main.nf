@@ -3242,6 +3242,28 @@ meta = [
           "multiple_sep" : ";"
         }
       ]
+    },
+    {
+      "name" : "Compute",
+      "description" : "Options controlling which implementation of each step runs.",
+      "arguments" : [
+        {
+          "type" : "string",
+          "name" : "--device_type",
+          "description" : "Which implementation to use for the steps that have both a CPU and a GPU\nvariant (normalization, log1p, scaling, highly variable features, PCA,\nneighbors, BBKNN, Harmony, Leiden clustering and UMAP):\n\n  * `cpu` (default): the scanpy implementation.\n  * `gpu`: the rapids-singlecell implementation from the\n    `openpipeline_rapids` package.\n\nSelecting `gpu` requires a CUDA-capable NVIDIA GPU on every executor that\nruns a GPU-labelled process; there is no automatic fallback to CPU. The\nGPU processes also need the container runtime to be given access to the\ndevices, which is done by adding `-c src/workflows/utils/gpu.config` to\nthe Nextflow command.",
+          "default" : [
+            "cpu"
+          ],
+          "required" : false,
+          "choices" : [
+            "cpu",
+            "gpu"
+          ],
+          "direction" : "input",
+          "multiple" : false,
+          "multiple_sep" : ";"
+        }
+      ]
     }
   ],
   "resources" : [
@@ -3270,8 +3292,18 @@ meta = [
       "entrypoint" : "test_wf"
     },
     {
+      "type" : "nextflow_script",
+      "path" : "test.nf",
+      "is_executable" : true,
+      "entrypoint" : "test_gpu_wf"
+    },
+    {
       "type" : "file",
       "path" : "/resources_test/concat_test_data"
+    },
+    {
+      "type" : "file",
+      "path" : "/resources_test/pbmc_1k_protein_v3"
     }
   ],
   "info" : {
@@ -3280,6 +3312,9 @@ meta = [
         "name" : "dimensionality_reduction_test",
         "namespace" : "test_workflows/multiomics"
       }
+    ],
+    "gpu_tests" : [
+      "test_gpu_wf"
     ]
   },
   "status" : "enabled",
@@ -3289,7 +3324,8 @@ meta = [
   },
   "dependencies" : [
     {
-      "name" : "dimred/pca",
+      "name" : "cpu_gpu_wrappers/preprocessing/pca",
+      "alias" : "pca_cpu_or_gpu",
       "repository" : {
         "type" : "local"
       }
@@ -3299,6 +3335,14 @@ meta = [
       "repository" : {
         "type" : "local"
       }
+    }
+  ],
+  "repositories" : [
+    {
+      "type" : "vsh",
+      "name" : "openpipeline_rapids",
+      "repo" : "openpipeline_rapids",
+      "tag" : "v0.2.0"
     }
   ],
   "license" : "MIT",
@@ -3390,7 +3434,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/multiomics/dimensionality_reduction",
     "viash_version" : "0.9.7",
-    "git_commit" : "bdfce28b3f0886300800991f9f8cbdc5363e554c",
+    "git_commit" : "3e738924671f4c7b7059601deb3846ac22c46ab7",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
@@ -3409,9 +3453,21 @@ meta = [
         {
           "path" : "src/workflows/utils/labels_ci.config",
           "description" : "Adds the correct memory and CPU labels when running on the Viash Hub CI."
+        },
+        {
+          "path" : "src/workflows/utils/gpu.config",
+          "description" : "Passes the host's NVIDIA devices into GPU-labelled processes. The Viash Hub CI has a GPU available; the GitHub Actions runners do not and omit this file."
         }
       ]
     },
+    "repositories" : [
+      {
+        "type" : "vsh",
+        "name" : "openpipeline_rapids",
+        "repo" : "openpipeline_rapids",
+        "tag" : "v0.2.0"
+      }
+    ],
     "viash_version" : "0.9.7",
     "source" : "/home/runner/work/openpipeline/openpipeline/src",
     "target" : "/home/runner/work/openpipeline/openpipeline/target",
@@ -3438,7 +3494,8 @@ meta = [
 
 // resolve dependencies dependencies (if any)
 meta["root_dir"] = getRootDir()
-include { pca } from "${meta.resources_dir}/../../../../nextflow/dimred/pca/main.nf"
+include { pca as pca_cpu_or_gpu_viashalias } from "${meta.resources_dir}/../../../../_private/nextflow/cpu_gpu_wrappers/preprocessing/pca/main.nf"
+pca_cpu_or_gpu = pca_cpu_or_gpu_viashalias.run(key: "pca_cpu_or_gpu")
 include { neighbors_leiden_umap } from "${meta.resources_dir}/../../../../nextflow/workflows/multiomics/neighbors_leiden_umap/main.nf"
 
 // inner workflow
@@ -3453,7 +3510,7 @@ workflow run_wf {
       def new_state = state + ["workflow_output": state.output]
       [id, new_state]
     }
-    | pca.run(
+    | pca_cpu_or_gpu.run(
       fromState: [
         "input": "input", 
         "obsm_output": "obsm_pca",
@@ -3463,6 +3520,7 @@ workflow run_wf {
         "layer": "layer",
         "varm_output": "pca_loadings_varm_output",
         "uns_output": "pca_variance_uns_output",
+        "device_type": "device_type",
       ],
       toState: ["input": "output"]
     )
@@ -3476,6 +3534,7 @@ workflow run_wf {
         "obsp_neighbor_connectivities": "obsp_neighbor_connectivities",
         "output": "workflow_output",
         "obsm_umap": "obsm_umap",
+        "device_type": "device_type",
       ],
       toState: ["output": "output"],
       args: [

@@ -3417,6 +3417,28 @@ meta = [
           "multiple_sep" : ";"
         }
       ]
+    },
+    {
+      "name" : "Compute",
+      "description" : "Options controlling which implementation of each step runs.",
+      "arguments" : [
+        {
+          "type" : "string",
+          "name" : "--device_type",
+          "description" : "Which implementation to use for the steps that have both a CPU and a GPU\nvariant (normalization, log1p, scaling, highly variable features, PCA,\nneighbors, BBKNN, Harmony, Leiden clustering and UMAP):\n\n  * `cpu` (default): the scanpy implementation.\n  * `gpu`: the rapids-singlecell implementation from the\n    `openpipeline_rapids` package.\n\nSelecting `gpu` requires a CUDA-capable NVIDIA GPU on every executor that\nruns a GPU-labelled process; there is no automatic fallback to CPU. The\nGPU processes also need the container runtime to be given access to the\ndevices, which is done by adding `-c src/workflows/utils/gpu.config` to\nthe Nextflow command.",
+          "default" : [
+            "cpu"
+          ],
+          "required" : false,
+          "choices" : [
+            "cpu",
+            "gpu"
+          ],
+          "direction" : "input",
+          "multiple" : false,
+          "multiple_sep" : ";"
+        }
+      ]
     }
   ],
   "resources" : [
@@ -3445,12 +3467,21 @@ meta = [
       "entrypoint" : "test_wf"
     },
     {
+      "type" : "nextflow_script",
+      "path" : "test.nf",
+      "is_executable" : true,
+      "entrypoint" : "test_gpu_wf"
+    },
+    {
       "type" : "file",
       "path" : "/resources_test/concat_test_data"
     }
   ],
   "info" : {
-    "image" : "/images/concepts/fig_workflow_multiomics_rna_multisample.svg"
+    "image" : "/images/concepts/fig_workflow_multiomics_rna_multisample.svg",
+    "gpu_tests" : [
+      "test_gpu_wf"
+    ]
   },
   "status" : "enabled",
   "scope" : {
@@ -3459,7 +3490,8 @@ meta = [
   },
   "dependencies" : [
     {
-      "name" : "feature_annotation/highly_variable_features_scanpy",
+      "name" : "cpu_gpu_wrappers/preprocessing/highly_variable_genes",
+      "alias" : "highly_variable_features_cpu_or_gpu",
       "repository" : {
         "type" : "local"
       }
@@ -3478,7 +3510,8 @@ meta = [
       }
     },
     {
-      "name" : "transform/scale",
+      "name" : "cpu_gpu_wrappers/preprocessing/scale",
+      "alias" : "scale_cpu_or_gpu",
       "repository" : {
         "type" : "local"
       }
@@ -3488,6 +3521,14 @@ meta = [
       "repository" : {
         "type" : "local"
       }
+    }
+  ],
+  "repositories" : [
+    {
+      "type" : "vsh",
+      "name" : "openpipeline_rapids",
+      "repo" : "openpipeline_rapids",
+      "tag" : "v0.2.0"
     }
   ],
   "license" : "MIT",
@@ -3579,7 +3620,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/rna/rna_multisample",
     "viash_version" : "0.9.7",
-    "git_commit" : "bdfce28b3f0886300800991f9f8cbdc5363e554c",
+    "git_commit" : "3e738924671f4c7b7059601deb3846ac22c46ab7",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
@@ -3598,9 +3639,21 @@ meta = [
         {
           "path" : "src/workflows/utils/labels_ci.config",
           "description" : "Adds the correct memory and CPU labels when running on the Viash Hub CI."
+        },
+        {
+          "path" : "src/workflows/utils/gpu.config",
+          "description" : "Passes the host's NVIDIA devices into GPU-labelled processes. The Viash Hub CI has a GPU available; the GitHub Actions runners do not and omit this file."
         }
       ]
     },
+    "repositories" : [
+      {
+        "type" : "vsh",
+        "name" : "openpipeline_rapids",
+        "repo" : "openpipeline_rapids",
+        "tag" : "v0.2.0"
+      }
+    ],
     "viash_version" : "0.9.7",
     "source" : "/home/runner/work/openpipeline/openpipeline/src",
     "target" : "/home/runner/work/openpipeline/openpipeline/target",
@@ -3627,11 +3680,13 @@ meta = [
 
 // resolve dependencies dependencies (if any)
 meta["root_dir"] = getRootDir()
-include { highly_variable_features_scanpy } from "${meta.resources_dir}/../../../../nextflow/feature_annotation/highly_variable_features_scanpy/main.nf"
+include { highly_variable_genes as highly_variable_features_cpu_or_gpu_viashalias } from "${meta.resources_dir}/../../../../_private/nextflow/cpu_gpu_wrappers/preprocessing/highly_variable_genes/main.nf"
+highly_variable_features_cpu_or_gpu = highly_variable_features_cpu_or_gpu_viashalias.run(key: "highly_variable_features_cpu_or_gpu")
 include { qc as rna_qc_viashalias } from "${meta.resources_dir}/../../../../nextflow/workflows/qc/qc/main.nf"
 rna_qc = rna_qc_viashalias.run(key: "rna_qc")
 include { add_id } from "${meta.resources_dir}/../../../../nextflow/metadata/add_id/main.nf"
-include { scale } from "${meta.resources_dir}/../../../../nextflow/transform/scale/main.nf"
+include { scale as scale_cpu_or_gpu_viashalias } from "${meta.resources_dir}/../../../../_private/nextflow/cpu_gpu_wrappers/preprocessing/scale/main.nf"
+scale_cpu_or_gpu = scale_cpu_or_gpu_viashalias.run(key: "scale_cpu_or_gpu")
 include { log_normalize } from "${meta.resources_dir}/../../../../_private/nextflow/workflows/rna/log_normalize/main.nf"
 
 // inner workflow
@@ -3651,13 +3706,14 @@ workflow run_wf {
       fromState: [
         "input": "input",
         "layer": "layer",
-        "modality": "modality"
+        "modality": "modality",
+        "device_type": "device_type"
       ],
       toState: [
         "input": "output"
       ]
     )
-    | scale.run(
+    | scale_cpu_or_gpu.run(
       runIf: {id, state -> state.enable_scaling},
       fromState: {id, state -> 
         [
@@ -3667,21 +3723,23 @@ workflow run_wf {
           "output_layer": state.scaling_output_layer,
           "max_value": state.scaling_max_value,
           "zero_center": state.scaling_zero_center,
+          "device_type": state.device_type,
         ]
       },
       toState: ["input": "output"],
     )
-    | highly_variable_features_scanpy.run(
+    | highly_variable_features_cpu_or_gpu.run(
       fromState: {id, state ->
         [
           "input": state.input,
-          "layer": "log_normalized",
+          "input_layer": "log_normalized",
           "modality": state.modality,
           "var_name_filter": state.highly_variable_features_var_output,
           "n_top_features": state.highly_variable_features_n_top_features,
           "flavor": state.highly_variable_features_flavor,
           "obs_batch_key": state.highly_variable_features_obs_batch_key,
-          "features_to_exclude": state.highly_variable_features_features_to_exclude
+          "features_to_exclude": state.highly_variable_features_features_to_exclude,
+          "device_type": state.device_type
         ]
       },
       toState: ["input": "output"],

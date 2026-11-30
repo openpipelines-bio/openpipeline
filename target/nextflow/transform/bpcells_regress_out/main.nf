@@ -3286,6 +3286,14 @@ meta = [
     "image" : "public",
     "target" : "public"
   },
+  "repositories" : [
+    {
+      "type" : "vsh",
+      "name" : "openpipeline_rapids",
+      "repo" : "openpipeline_rapids",
+      "tag" : "v0.2.0"
+    }
+  ],
   "license" : "MIT",
   "links" : {
     "repository" : "https://github.com/openpipelines-bio/openpipeline",
@@ -3389,12 +3397,15 @@ meta = [
         },
         {
           "type" : "r",
+          "cran" : [
+            "withr"
+          ],
           "bioc" : [
-            "rhdf5"
+            "rhdf5",
+            "anndataR"
           ],
           "github" : [
-            "bnprks/BPCells/r",
-            "scverse/anndataR@v1.2.2"
+            "bnprks/BPCells/r"
           ],
           "bioc_force_install" : false,
           "warnings_as_errors" : true
@@ -3446,7 +3457,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/transform/bpcells_regress_out",
     "viash_version" : "0.9.7",
-    "git_commit" : "bdfce28b3f0886300800991f9f8cbdc5363e554c",
+    "git_commit" : "3e738924671f4c7b7059601deb3846ac22c46ab7",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
@@ -3465,9 +3476,21 @@ meta = [
         {
           "path" : "src/workflows/utils/labels_ci.config",
           "description" : "Adds the correct memory and CPU labels when running on the Viash Hub CI."
+        },
+        {
+          "path" : "src/workflows/utils/gpu.config",
+          "description" : "Passes the host's NVIDIA devices into GPU-labelled processes. The Viash Hub CI has a GPU available; the GitHub Actions runners do not and omit this file."
         }
       ]
     },
+    "repositories" : [
+      {
+        "type" : "vsh",
+        "name" : "openpipeline_rapids",
+        "repo" : "openpipeline_rapids",
+        "tag" : "v0.2.0"
+      }
+    ],
     "viash_version" : "0.9.7",
     "source" : "/home/runner/work/openpipeline/openpipeline/src",
     "target" : "/home/runner/work/openpipeline/openpipeline/target",
@@ -3507,21 +3530,22 @@ library(glue)
 library(BPCells)
 requireNamespace("anndataR", quietly = TRUE)
 
-# These anndataR functions are not exported
-open_h5 <- function(path, readonly) {
-  flags <- if (readonly) "H5F_ACC_RDONLY" else "H5F_ACC_RDWR"
-  # anndataR expects a handle in the non-native (row-major) orientation
-  rhdf5::H5Fopen(path, flags = flags, native = FALSE)
-}
-h5_exists <- function(h5, name) {
-  # Also FALSE when a parent group is missing
-  anndataR:::hdf5_path_exists(h5, name)
-}
-read_elem <- function(h5, name) {
-  anndataR:::read_h5ad_element(h5, name, stop_on_error = TRUE)
-}
-write_elem <- function(h5, name, value) {
-  anndataR:::write_h5ad_element(value, h5, name, stop_on_error = TRUE)
+# Reading a single modality from a MuData file via \\`group\\` and write_elem()
+# require anndataR >= 1.4.0
+stopifnot(packageVersion("anndataR") >= "1.4.0")
+
+# The HDF5AnnData getters and *_keys() methods only warn and return NULL when
+# an element can't be read (scverse/anndataR#544). NULL alone also means
+# "missing", so fail only when the read warned and returned NULL.
+strict <- function(expr) {
+  last_warning <- NULL
+  value <- withCallingHandlers(expr, warning = function(w) {
+    last_warning <<- w
+  })
+  if (is.null(value) && !is.null(last_warning)) {
+    rlang::abort(conditionMessage(last_warning), parent = last_warning)
+  }
+  value
 }
 
 ## VIASH START
@@ -3622,23 +3646,37 @@ cat("Input matrix: ", ncol(imat), " cells x ", nrow(imat), " genes\\\\n",
   sep = ""
 )
 
-h5 <- open_h5(par\\$input, readonly = TRUE)
-# Only read obs and var from the modality
-obs <- read_elem(h5, file.path(mod_path, "obs"))
-var <- read_elem(h5, file.path(mod_path, "var"))
-# Make sure output layer does not exist in the data yet
-output_exists <- !is.null(output_layer) && h5_exists(h5, output_layer)
+# Elements of the modality are only read from disk when they are accessed,
+# so only obs and var are loaded
+adata <- anndataR::read_h5ad(par\\$input, as = "HDF5AnnData", group = mod_path)
+obs <- strict(adata\\$obs)
+var <- strict(adata\\$var)
+# Make sure output layer does not exist in the data yet. Listing the keys of
+# a slot does not read its contents, and gives NULL when the slot is missing.
+output_exists <- !is.null(par\\$output_layer) &&
+  par\\$output_layer %in% strict(adata\\$layers_keys())
 # PCA slots can only be replaced when --overwrite is set
-pca_slots <- character(0)
+existing_pca_slots <- character(0)
 if (run_pca) {
   pca_slots <- c(
-    file.path(mod_path, "obsm", par\\$obsm_pca_output),
-    file.path(mod_path, "varm", par\\$varm_pca_output),
-    file.path(mod_path, "uns", par\\$uns_pca_output)
+    obsm = par\\$obsm_pca_output,
+    varm = par\\$varm_pca_output,
+    uns = par\\$uns_pca_output
   )
+  slot_keys <- list(
+    obsm = strict(adata\\$obsm_keys()),
+    varm = strict(adata\\$varm_keys()),
+    uns = strict(adata\\$uns_keys())
+  )
+  pca_slot_exists <- vapply(
+    names(pca_slots),
+    function(slot) pca_slots[[slot]] %in% slot_keys[[slot]],
+    logical(1)
+  )
+  existing_pca_slots <- file.path(
+    mod_path, names(pca_slots), pca_slots
+  )[pca_slot_exists]
 }
-existing_pca_slots <- Filter(function(slot) h5_exists(h5, slot), pca_slots)
-rhdf5::H5Fclose(h5)
 if (output_exists) {
   stop("Output layer ", par\\$output_layer, " already exists in modality ",
     par\\$modality, ", please choose a new layer name.",
@@ -3773,17 +3811,13 @@ if (run_pca) {
     ", .varm ", par\\$varm_pca_output, " and .uns ", par\\$uns_pca_output, "\\\\n",
     sep = ""
   )
-  h5 <- open_h5(par\\$output, readonly = FALSE)
-  for (slot in existing_pca_slots) {
-    rhdf5::h5delete(h5, slot)
-  }
   write_mod_elem <- function(slot, key, value) {
-    # The writer does not create missing parent groups
-    group_path <- file.path(mod_path, slot)
-    if (!h5_exists(h5, group_path)) {
-      rhdf5::h5createGroup(h5, group_path)
-    }
-    write_elem(h5, file.path(group_path, key), value)
+    # Existing slots were checked against --overwrite before the computation.
+    # write_elem() creates missing parent groups.
+    anndataR::write_elem(
+      par\\$output, file.path(mod_path, slot, key), value,
+      overwrite = TRUE
+    )
   }
   write_mod_elem("obsm", par\\$obsm_pca_output, embedding)
   write_mod_elem("varm", par\\$varm_pca_output, loadings)
@@ -3791,7 +3825,6 @@ if (run_pca) {
     variance = variance,
     variance_ratio = variance / total_variance
   ))
-  rhdf5::H5Fclose(h5)
 }
 VIASHMAIN
 Rscript "$tempscript"

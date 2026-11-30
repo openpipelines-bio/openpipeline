@@ -3291,6 +3291,28 @@ meta = [
           "multiple_sep" : ";"
         }
       ]
+    },
+    {
+      "name" : "Compute",
+      "description" : "Options controlling which implementation of each step runs.",
+      "arguments" : [
+        {
+          "type" : "string",
+          "name" : "--device_type",
+          "description" : "Which implementation to use for the steps that have both a CPU and a GPU\nvariant (normalization, log1p, scaling, highly variable features, PCA,\nneighbors, BBKNN, Harmony, Leiden clustering and UMAP):\n\n  * `cpu` (default): the scanpy implementation.\n  * `gpu`: the rapids-singlecell implementation from the\n    `openpipeline_rapids` package.\n\nSelecting `gpu` requires a CUDA-capable NVIDIA GPU on every executor that\nruns a GPU-labelled process; there is no automatic fallback to CPU. The\nGPU processes also need the container runtime to be given access to the\ndevices, which is done by adding `-c src/workflows/utils/gpu.config` to\nthe Nextflow command.",
+          "default" : [
+            "cpu"
+          ],
+          "required" : false,
+          "choices" : [
+            "cpu",
+            "gpu"
+          ],
+          "direction" : "input",
+          "multiple" : false,
+          "multiple_sep" : ";"
+        }
+      ]
     }
   ],
   "resources" : [
@@ -3325,10 +3347,21 @@ meta = [
       "entrypoint" : "test_wf2"
     },
     {
+      "type" : "nextflow_script",
+      "path" : "test.nf",
+      "is_executable" : true,
+      "entrypoint" : "test_gpu_wf"
+    },
+    {
       "type" : "file",
       "path" : "/resources_test/pbmc_1k_protein_v3"
     }
   ],
+  "info" : {
+    "gpu_tests" : [
+      "test_gpu_wf"
+    ]
+  },
   "status" : "enabled",
   "scope" : {
     "image" : "public",
@@ -3336,19 +3369,22 @@ meta = [
   },
   "dependencies" : [
     {
-      "name" : "cluster/leiden",
+      "name" : "cpu_gpu_wrappers/tools/leiden",
+      "alias" : "leiden_cpu_or_gpu",
       "repository" : {
         "type" : "local"
       }
     },
     {
-      "name" : "dimred/umap",
+      "name" : "cpu_gpu_wrappers/tools/umap",
+      "alias" : "umap_cpu_or_gpu",
       "repository" : {
         "type" : "local"
       }
     },
     {
-      "name" : "neighbors/bbknn",
+      "name" : "cpu_gpu_wrappers/preprocessing/bbknn",
+      "alias" : "bbknn_cpu_or_gpu",
       "repository" : {
         "type" : "local"
       }
@@ -3358,6 +3394,14 @@ meta = [
       "repository" : {
         "type" : "local"
       }
+    }
+  ],
+  "repositories" : [
+    {
+      "type" : "vsh",
+      "name" : "openpipeline_rapids",
+      "repo" : "openpipeline_rapids",
+      "tag" : "v0.2.0"
     }
   ],
   "license" : "MIT",
@@ -3449,7 +3493,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/integration/bbknn_leiden",
     "viash_version" : "0.9.7",
-    "git_commit" : "bdfce28b3f0886300800991f9f8cbdc5363e554c",
+    "git_commit" : "3e738924671f4c7b7059601deb3846ac22c46ab7",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
@@ -3468,9 +3512,21 @@ meta = [
         {
           "path" : "src/workflows/utils/labels_ci.config",
           "description" : "Adds the correct memory and CPU labels when running on the Viash Hub CI."
+        },
+        {
+          "path" : "src/workflows/utils/gpu.config",
+          "description" : "Passes the host's NVIDIA devices into GPU-labelled processes. The Viash Hub CI has a GPU available; the GitHub Actions runners do not and omit this file."
         }
       ]
     },
+    "repositories" : [
+      {
+        "type" : "vsh",
+        "name" : "openpipeline_rapids",
+        "repo" : "openpipeline_rapids",
+        "tag" : "v0.2.0"
+      }
+    ],
     "viash_version" : "0.9.7",
     "source" : "/home/runner/work/openpipeline/openpipeline/src",
     "target" : "/home/runner/work/openpipeline/openpipeline/target",
@@ -3497,9 +3553,12 @@ meta = [
 
 // resolve dependencies dependencies (if any)
 meta["root_dir"] = getRootDir()
-include { leiden } from "${meta.resources_dir}/../../../../nextflow/cluster/leiden/main.nf"
-include { umap } from "${meta.resources_dir}/../../../../nextflow/dimred/umap/main.nf"
-include { bbknn } from "${meta.resources_dir}/../../../../nextflow/neighbors/bbknn/main.nf"
+include { leiden as leiden_cpu_or_gpu_viashalias } from "${meta.resources_dir}/../../../../_private/nextflow/cpu_gpu_wrappers/tools/leiden/main.nf"
+leiden_cpu_or_gpu = leiden_cpu_or_gpu_viashalias.run(key: "leiden_cpu_or_gpu")
+include { umap as umap_cpu_or_gpu_viashalias } from "${meta.resources_dir}/../../../../_private/nextflow/cpu_gpu_wrappers/tools/umap/main.nf"
+umap_cpu_or_gpu = umap_cpu_or_gpu_viashalias.run(key: "umap_cpu_or_gpu")
+include { bbknn as bbknn_cpu_or_gpu_viashalias } from "${meta.resources_dir}/../../../../_private/nextflow/cpu_gpu_wrappers/preprocessing/bbknn/main.nf"
+bbknn_cpu_or_gpu = bbknn_cpu_or_gpu_viashalias.run(key: "bbknn_cpu_or_gpu")
 include { move_obsm_to_obs } from "${meta.resources_dir}/../../../../nextflow/metadata/move_obsm_to_obs/main.nf"
 
 // inner workflow
@@ -3517,18 +3576,19 @@ workflow run_wf {
       [id, new_state]
     }
     // compute bbknn graph
-    | bbknn.run(
+    | bbknn_cpu_or_gpu.run(
       fromState: [
         "input": "input",
         "modality": "modality",
         "obsm_input": "obsm_input",
-        "obs_batch": "obs_batch",
+        "batch_key": "obs_batch",
         "uns_output": "uns_output",
         "obsp_distances": "obsp_distances",
         "obsp_connectivities": "obsp_connectivities",
-        "n_neighbors_within_batch": "n_neighbors_within_batch",
+        "neighbors_within_batch": "n_neighbors_within_batch",
         "n_pcs": "n_pcs",
-        "n_trim": "n_trim",
+        "trim": "n_trim",
+        "device_type": "device_type",
       ],
       toState: [
         "input": "output"
@@ -3537,13 +3597,14 @@ workflow run_wf {
   with_leiden_ch = bbknn_ch
     | filter{id, state -> state.leiden_resolution}
     // run leiden on the bbknn graph
-    | leiden.run(
+    | leiden_cpu_or_gpu.run(
       fromState: [
         "input": "input",
         "obsp_connectivities": "obsp_connectivities",
         "obsm_name": "obs_cluster",
         "resolution": "leiden_resolution",
-        "modality": "modality"
+        "modality": "modality",
+        "device_type": "device_type"
       ],
       toState: [
         "input": "output"
@@ -3565,7 +3626,7 @@ workflow run_wf {
   
   output_ch = with_leiden_ch.mix(without_leiden_ch)
     // run umap on the bbknn graph
-    | umap.run(
+    | umap_cpu_or_gpu.run(
       fromState: { id, state ->
        [
           "input": state.input,
@@ -3573,7 +3634,8 @@ workflow run_wf {
           "obsm_output": state.obsm_umap,
           "modality": state.modality,
           "output": state.workflow_output,
-          "output_compression": "gzip"
+          "output_compression": "gzip",
+          "device_type": state.device_type
        ]
       },
       toState: ["output": "output"]
