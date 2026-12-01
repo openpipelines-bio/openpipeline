@@ -30,6 +30,7 @@ output_obs_probability: "celltypist_probability"
 
 # Compute
 device_type: "cpu"
+managed_memory: false
 
 # Nextflow input-output arguments
 publish_dir: # please fill in - example: "output/"

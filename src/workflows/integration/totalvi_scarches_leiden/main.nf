@@ -52,6 +52,7 @@ workflow run_wf {
         "uns_neighbors": "rna_uns_neighbors",
         "obsm_umap": "obsm_umap",
         "device_type": "device_type",
+        "managed_memory": "managed_memory",
       ],
       toState: ["input": "output"],
     )
@@ -70,6 +71,7 @@ workflow run_wf {
         "obsm_umap": "obsm_umap",
         "output": "workflow_output",
         "device_type": "device_type",
+        "managed_memory": "managed_memory",
       ],
       toState: ["output": "output"],
     )

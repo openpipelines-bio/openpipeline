@@ -3951,7 +3951,7 @@ meta = [
       "type" : "vsh",
       "name" : "openpipeline_rapids",
       "repo" : "openpipeline_rapids",
-      "tag" : "v0.2.0"
+      "tag" : "v0.3.0"
     }
   ],
   "license" : "MIT",
@@ -4100,7 +4100,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/mapping/cellranger_multi",
     "viash_version" : "0.9.7",
-    "git_commit" : "76ef92bb8435339d0fd3cfe912ad7f5ac951d5bf",
+    "git_commit" : "ed0e7a8dff2e016fc5413000657dc6ceed53dbb6",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
@@ -4131,7 +4131,7 @@ meta = [
         "type" : "vsh",
         "name" : "openpipeline_rapids",
         "repo" : "openpipeline_rapids",
-        "tag" : "v0.2.0"
+        "tag" : "v0.3.0"
       }
     ],
     "viash_version" : "0.9.7",

@@ -231,6 +231,12 @@
             "gpu"
           ],
           "default": "cpu"
+        },
+        "managed_memory": {
+          "type": "boolean",
+          "description": "Only used with `--device_type gpu`",
+          "help_text": "Type: `boolean_true`, multiple: `False`, default: `false`. ",
+          "default": false
         }
       }
     },

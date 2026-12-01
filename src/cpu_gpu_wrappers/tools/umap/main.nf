@@ -21,7 +21,8 @@ workflow run_wf {
         "alpha": "alpha",
         "negative_sample_rate": "negative_sample_rate",
         "init_pos": "init_pos",
-        "random_state": "random_state"
+        "random_state": "random_state",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )

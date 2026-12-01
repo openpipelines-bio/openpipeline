@@ -16,6 +16,7 @@ workflow run_wf {
           "modality": "modality",
           "layer": "input_layer",
           "device_type": "device_type",
+          "managed_memory": "managed_memory",
         ],
         toState: ["input": "output"]
       )
@@ -34,6 +35,7 @@ workflow run_wf {
           "modality": "modality",
           "layer": "reference_layer",
           "device_type": "device_type",
+          "managed_memory": "managed_memory",
         ],
         toState: ["reference": "output"]
       )

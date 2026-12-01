@@ -51,6 +51,7 @@ output_obs_probabilities: "scanvi_probabilities"
 
 # Compute
 device_type: "cpu"
+managed_memory: false
 
 # Nextflow input-output arguments
 publish_dir: # please fill in - example: "output/"

@@ -20,6 +20,7 @@ leiden_resolution: [1.0]
 
 # Compute
 device_type: "cpu"
+managed_memory: false
 
 # Nextflow input-output arguments
 publish_dir: # please fill in - example: "output/"

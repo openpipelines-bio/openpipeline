@@ -19,6 +19,7 @@ workflow run_wf {
         "varm_output": "pca_loadings_varm_output",
         "uns_output": "pca_variance_uns_output",
         "device_type": "device_type",
+        "managed_memory": "managed_memory",
       ],
       toState: ["input": "output"]
     )
@@ -33,6 +34,7 @@ workflow run_wf {
         "output": "workflow_output",
         "obsm_umap": "obsm_umap",
         "device_type": "device_type",
+        "managed_memory": "managed_memory",
       ],
       toState: ["output": "output"],
       args: [

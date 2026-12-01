@@ -3343,7 +3343,7 @@ meta = [
         {
           "type" : "string",
           "name" : "--device_type",
-          "description" : "Which implementation to use for the steps that have both a CPU and a GPU\nvariant (normalization, log1p, scaling, highly variable features, PCA,\nneighbors, BBKNN, Harmony, Leiden clustering and UMAP):\n\n  * `cpu` (default): the scanpy implementation.\n  * `gpu`: the rapids-singlecell implementation from the\n    `openpipeline_rapids` package.\n\nSelecting `gpu` requires a CUDA-capable NVIDIA GPU on every executor that\nruns a GPU-labelled process; there is no automatic fallback to CPU. The\nGPU processes also need the container runtime to be given access to the\ndevices, which is done by adding `-c src/workflows/utils/gpu.config` to\nthe Nextflow command.",
+          "description" : "Which implementation to use for the steps that have both a CPU and a GPU\nvariant (normalization, log1p, scaling, highly variable features, PCA,\nneighbors, BBKNN, Harmony, Leiden clustering and UMAP):\n\n  * `cpu` (default): the scanpy implementation.\n  * `gpu`: the rapids-singlecell implementation from the\n    `openpipeline_rapids` package.\n\nSelecting `gpu` requires a CUDA-capable NVIDIA GPU on every executor that\nruns a GPU-labelled process; there is no automatic fallback to CPU. The\nGPU processes also need the container runtime to be given access to the\ndevices, which is done by adding `-c src/workflows/utils/gpu.config` to\nthe Nextflow command.\n",
           "default" : [
             "cpu"
           ],
@@ -3355,6 +3355,12 @@ meta = [
           "direction" : "input",
           "multiple" : false,
           "multiple_sep" : ";"
+        },
+        {
+          "type" : "boolean_true",
+          "name" : "--managed_memory",
+          "description" : "Only used with `--device_type gpu`. Allocate GPU memory with RMM managed\nmemory from the start. Managed memory lets data that does not fit in VRAM\nspill to host RAM, at the cost of speed. By default, each GPU step runs\nwith regular GPU memory and only switches to managed memory, retrying\nonce, if the GPU runs out of memory.",
+          "direction" : "input"
         }
       ]
     }
@@ -3419,7 +3425,7 @@ meta = [
       "type" : "vsh",
       "name" : "openpipeline_rapids",
       "repo" : "openpipeline_rapids",
-      "tag" : "v0.2.0"
+      "tag" : "v0.3.0"
     }
   ],
   "license" : "MIT",
@@ -3511,7 +3517,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/integration/scanorama_leiden",
     "viash_version" : "0.9.7",
-    "git_commit" : "76ef92bb8435339d0fd3cfe912ad7f5ac951d5bf",
+    "git_commit" : "ed0e7a8dff2e016fc5413000657dc6ceed53dbb6",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
@@ -3542,7 +3548,7 @@ meta = [
         "type" : "vsh",
         "name" : "openpipeline_rapids",
         "repo" : "openpipeline_rapids",
-        "tag" : "v0.2.0"
+        "tag" : "v0.3.0"
       }
     ],
     "viash_version" : "0.9.7",
@@ -3616,6 +3622,7 @@ workflow run_wf {
         "obs_cluster": "obs_cluster",
         "obsm_umap": "obsm_umap",
         "device_type": "device_type",
+        "managed_memory": "managed_memory",
       ],
       toState: ["output": "output"]
     )

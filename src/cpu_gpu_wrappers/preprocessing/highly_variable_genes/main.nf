@@ -28,7 +28,8 @@ workflow run_wf {
         "chunksize": "chunksize",
         "n_samples": "n_samples",
         "obs_batch_key": "obs_batch_key",
-        "check_values": "check_values"
+        "check_values": "check_values",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )
