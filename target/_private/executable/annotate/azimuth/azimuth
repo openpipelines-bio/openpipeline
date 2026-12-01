@@ -460,9 +460,9 @@ RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TR
 
 LABEL org.opencontainers.image.authors="Mirte De Temmerman"
 LABEL org.opencontainers.image.description="Companion container for running component annotate azimuth"
-LABEL org.opencontainers.image.created="2026-12-01T14:40:06Z"
+LABEL org.opencontainers.image.created="2026-12-01T14:58:11Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="9f6cdc3658dc66ea73d2008e3c71561e27778795"
+LABEL org.opencontainers.image.revision="e02e124560ec1c0814f89229122456b7f9e866a2"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER

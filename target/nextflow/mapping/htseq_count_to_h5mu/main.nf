@@ -3330,7 +3330,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/mapping/htseq_count_to_h5mu",
     "viash_version" : "0.9.7",
-    "git_commit" : "9f6cdc3658dc66ea73d2008e3c71561e27778795",
+    "git_commit" : "e02e124560ec1c0814f89229122456b7f9e866a2",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
