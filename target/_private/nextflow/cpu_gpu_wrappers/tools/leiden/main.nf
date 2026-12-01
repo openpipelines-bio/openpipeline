@@ -3431,7 +3431,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/_private/nextflow/cpu_gpu_wrappers/tools/leiden",
     "viash_version" : "0.9.7",
-    "git_commit" : "f987747c99bbbf7e5d91e10f7895a659e9688f51",
+    "git_commit" : "12af0134d258d0be4f833cc63471cc6decb22040",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

@@ -454,9 +454,9 @@ RUN pip install --upgrade pip && \
   python -c 'exec("try:\n  import zarr; from importlib.metadata import version\nexcept ModuleNotFoundError:\n  exit(0)\nelse:  assert int(version(\"zarr\").partition(\".\")[0]) > 2")'
 
 LABEL org.opencontainers.image.description="Companion container for running component metadata join_uns_to_obs"
-LABEL org.opencontainers.image.created="2026-12-01T15:50:11Z"
+LABEL org.opencontainers.image.created="2026-12-01T19:45:05Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="f987747c99bbbf7e5d91e10f7895a659e9688f51"
+LABEL org.opencontainers.image.revision="12af0134d258d0be4f833cc63471cc6decb22040"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

@@ -464,9 +464,9 @@ cd / && rm -rf /tmp/scvelo
 
 LABEL org.opencontainers.image.authors="Dries Schaumont"
 LABEL org.opencontainers.image.description="Companion container for running component velocity scvelo"
-LABEL org.opencontainers.image.created="2026-12-01T15:50:09Z"
+LABEL org.opencontainers.image.created="2026-12-01T19:45:01Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="f987747c99bbbf7e5d91e10f7895a659e9688f51"
+LABEL org.opencontainers.image.revision="12af0134d258d0be4f833cc63471cc6decb22040"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
