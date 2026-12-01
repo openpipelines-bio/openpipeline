@@ -76,8 +76,7 @@ def process_params(par: dict[str, Any], config) -> str:
 
 # The BD Rhapsody reference builder only works when the FASTA and GTF inputs
 # have a conventional file extension (.fa/.fasta/.fna or .gtf, plus .gz when
-# compressed). Viash's default output names (e.g. '$id.$key.output_fasta.gz')
-# don't, so pass every input to BD Rhapsody under a name that does.
+# compressed). Pass every input to BD Rhapsody under a name that it can use.
 EXPECTED_EXTENSIONS = {
     "Genome_fasta": (".fa", (".fa", ".fasta", ".fna")),
     "Extra_sequences": (".fa", (".fa", ".fasta", ".fna")),
