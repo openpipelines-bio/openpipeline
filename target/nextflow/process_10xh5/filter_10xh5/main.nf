@@ -3182,7 +3182,7 @@ meta = [
       "type" : "vsh",
       "name" : "openpipeline_rapids",
       "repo" : "openpipeline_rapids",
-      "tag" : "v0.2.0"
+      "tag" : "v0.3.0"
     }
   ],
   "license" : "MIT",
@@ -3334,7 +3334,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/process_10xh5/filter_10xh5",
     "viash_version" : "0.9.7",
-    "git_commit" : "c035a790bc6d5de8f2f9c064b968df46d2dd4ea1",
+    "git_commit" : "f987747c99bbbf7e5d91e10f7895a659e9688f51",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
@@ -3365,7 +3365,7 @@ meta = [
         "type" : "vsh",
         "name" : "openpipeline_rapids",
         "repo" : "openpipeline_rapids",
-        "tag" : "v0.2.0"
+        "tag" : "v0.3.0"
       }
     ],
     "viash_version" : "0.9.7",

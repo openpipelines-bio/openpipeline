@@ -455,9 +455,9 @@ RUN apt-get update && \
 RUN git clone https://github.com/single-cell-genetics/cellsnp-lite.git && cd cellsnp-lite && autoreconf -iv && ./configure && make && make install
 LABEL org.opencontainers.image.authors="Xichen Wu"
 LABEL org.opencontainers.image.description="Companion container for running component genetic_demux cellsnp"
-LABEL org.opencontainers.image.created="2026-12-01T08:28:41Z"
+LABEL org.opencontainers.image.created="2026-12-01T15:50:10Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="c035a790bc6d5de8f2f9c064b968df46d2dd4ea1"
+LABEL org.opencontainers.image.revision="f987747c99bbbf7e5d91e10f7895a659e9688f51"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

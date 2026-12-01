@@ -46,6 +46,7 @@ output_obsm_integrated: "X_integrated_scvi"
 
 # Compute
 device_type: "cpu"
+managed_memory: false
 
 # Nextflow input-output arguments
 publish_dir: # please fill in - example: "output/"

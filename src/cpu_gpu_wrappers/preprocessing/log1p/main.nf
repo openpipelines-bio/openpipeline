@@ -16,7 +16,8 @@ workflow run_wf {
         "output_layer": "output_layer",
         "output_obsm": "output_obsm",
         "output_compression": "output_compression",
-        "base": "base"
+        "base": "base",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )

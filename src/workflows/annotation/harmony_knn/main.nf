@@ -95,7 +95,8 @@ workflow run_wf {
                 "input": "input",
                 "modality": "modality",
                 "n_top_features": "n_hvg",
-                "device_type": "device_type"
+                "device_type": "device_type",
+                "managed_memory": "managed_memory"
             ],
             args: [
                 "input_layer": "_counts",
@@ -113,7 +114,8 @@ workflow run_wf {
                 "modality": "modality",
                 "overwrite": "overwrite_existing_key",
                 "num_compontents": "pca_num_components",
-                "device_type": "device_type"
+                "device_type": "device_type",
+                "managed_memory": "managed_memory"
             ],
             args: [
                 "layer": "_counts",
@@ -150,6 +152,7 @@ workflow run_wf {
                 "theta": state.harmony_theta,
                 "leiden_resolution": state.leiden_resolution,
                 "device_type": state.device_type,
+                "managed_memory": state.managed_memory,
             ]},
             args: [
                 "embedding": "X_pca_query_reference",

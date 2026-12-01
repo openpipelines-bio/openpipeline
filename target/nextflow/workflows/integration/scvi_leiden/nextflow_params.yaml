@@ -45,6 +45,7 @@ obsm_umap: "X_scvi_umap"
 
 # Compute
 device_type: "cpu"
+managed_memory: false
 
 # Nextflow input-output arguments
 publish_dir: # please fill in - example: "output/"

@@ -24,6 +24,7 @@ workflow run_wf {
         "n_pcs": "n_pcs",
         "trim": "n_trim",
         "device_type": "device_type",
+        "managed_memory": "managed_memory",
       ],
       toState: [
         "input": "output"
@@ -39,7 +40,8 @@ workflow run_wf {
         "obsm_name": "obs_cluster",
         "resolution": "leiden_resolution",
         "modality": "modality",
-        "device_type": "device_type"
+        "device_type": "device_type",
+        "managed_memory": "managed_memory"
       ],
       toState: [
         "input": "output"
@@ -70,7 +72,8 @@ workflow run_wf {
           "modality": state.modality,
           "output": state.workflow_output,
           "output_compression": "gzip",
-          "device_type": state.device_type
+          "device_type": state.device_type,
+          "managed_memory": state.managed_memory
        ]
       },
       toState: ["output": "output"]

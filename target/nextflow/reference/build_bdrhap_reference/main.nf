@@ -3308,7 +3308,7 @@ meta = [
       "type" : "vsh",
       "name" : "openpipeline_rapids",
       "repo" : "openpipeline_rapids",
-      "tag" : "v0.2.0"
+      "tag" : "v0.3.0"
     }
   ],
   "license" : "MIT",
@@ -3431,7 +3431,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/reference/build_bdrhap_reference",
     "viash_version" : "0.9.7",
-    "git_commit" : "c035a790bc6d5de8f2f9c064b968df46d2dd4ea1",
+    "git_commit" : "f987747c99bbbf7e5d91e10f7895a659e9688f51",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
@@ -3462,7 +3462,7 @@ meta = [
         "type" : "vsh",
         "name" : "openpipeline_rapids",
         "repo" : "openpipeline_rapids",
-        "tag" : "v0.2.0"
+        "tag" : "v0.3.0"
       }
     ],
     "viash_version" : "0.9.7",
@@ -3593,6 +3593,41 @@ def process_params(par: dict[str, Any], config) -> str:
     return par
 
 
+# The BD Rhapsody reference builder only works when the FASTA and GTF inputs
+# have a conventional file extension (.fa/.fasta/.fna or .gtf, plus .gz when
+# compressed). Pass every input to BD Rhapsody under a name that it can use.
+EXPECTED_EXTENSIONS = {
+    "Genome_fasta": (".fa", (".fa", ".fasta", ".fna")),
+    "Extra_sequences": (".fa", (".fa", ".fasta", ".fna")),
+    "Gtf": (".gtf", (".gtf",)),
+}
+
+
+def is_gzipped(path: str) -> bool:
+    with open(path, "rb") as f:
+        return f.read(2) == b"\\\\x1f\\\\x8b"
+
+
+def basename_with_extension(path: str, config_key: str) -> str:
+    name = os.path.basename(path)
+    if config_key not in EXPECTED_EXTENSIONS:
+        return name
+    ext, valid_exts = EXPECTED_EXTENSIONS[config_key]
+    stem = name.removesuffix(".gz")
+    if not stem.lower().endswith(valid_exts):
+        stem += ext
+    # Base the .gz suffix on the file contents, not on the original name
+    return stem + (".gz" if is_gzipped(path) else "")
+
+
+def to_cwl_file(path: str, config_key: str) -> dict[str, str]:
+    return {
+        "class": "File",
+        "location": path,
+        "basename": basename_with_extension(path, config_key),
+    }
+
+
 def generate_config(par: dict[str, Any], meta, config) -> str:
     job_inputs = {}
     for argument in config["arguments"]:
@@ -3602,9 +3637,9 @@ def generate_config(par: dict[str, Any], meta, config) -> str:
             continue
         if argument["type"] == "file":
             if isinstance(value, list):
-                value = [{"class": "File", "location": file} for file in value]
+                value = [to_cwl_file(file, config_key) for file in value]
             else:
-                value = {"class": "File", "location": value}
+                value = to_cwl_file(value, config_key)
         job_inputs[config_key] = value
 
     if meta["cpus"]:
