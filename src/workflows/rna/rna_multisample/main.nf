@@ -14,7 +14,8 @@ workflow run_wf {
         "input": "input",
         "layer": "layer",
         "modality": "modality",
-        "device_type": "device_type"
+        "device_type": "device_type",
+        "managed_memory": "managed_memory"
       ],
       toState: [
         "input": "output"
@@ -31,6 +32,7 @@ workflow run_wf {
           "max_value": state.scaling_max_value,
           "zero_center": state.scaling_zero_center,
           "device_type": state.device_type,
+          "managed_memory": state.managed_memory,
         ]
       },
       toState: ["input": "output"],
@@ -46,7 +48,8 @@ workflow run_wf {
           "flavor": state.highly_variable_features_flavor,
           "obs_batch_key": state.highly_variable_features_obs_batch_key,
           "features_to_exclude": state.highly_variable_features_features_to_exclude,
-          "device_type": state.device_type
+          "device_type": state.device_type,
+          "managed_memory": state.managed_memory
         ]
       },
       toState: ["input": "output"],

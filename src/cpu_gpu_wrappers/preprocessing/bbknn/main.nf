@@ -23,7 +23,8 @@ workflow run_wf {
         "metric": "metric",
         "algorithm": "algorithm",
         "trim": "trim",
-        "random_state": "random_state"
+        "random_state": "random_state",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )

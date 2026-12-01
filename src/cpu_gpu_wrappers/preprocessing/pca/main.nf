@@ -21,7 +21,8 @@ workflow run_wf {
         "obsm_output": "obsm_output",
         "varm_output": "varm_output",
         "uns_output": "uns_output",
-        "overwrite": "overwrite"
+        "overwrite": "overwrite",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )

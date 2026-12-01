@@ -13,7 +13,8 @@ workflow run_wf {
           "modality": "modality",
           "input_layer": "layer",
           "target_sum": "target_sum",
-          "device_type": "device_type"
+          "device_type": "device_type",
+          "managed_memory": "managed_memory"
         ],
         args: [
           "output_layer": "normalized",
@@ -27,7 +28,8 @@ workflow run_wf {
           "input": "input",
           "modality": "modality",
           "output_layer": "output_layer",
-          "device_type": "device_type"
+          "device_type": "device_type",
+          "managed_memory": "managed_memory"
         ],
         args: [
           "input_layer": "normalized",

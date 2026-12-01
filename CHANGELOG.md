@@ -88,6 +88,8 @@
 
 * `cpu_gpu_wrappers/preprocessing/normalize_total`, `cpu_gpu_wrappers/preprocessing/log1p`, `cpu_gpu_wrappers/preprocessing/scale`, `cpu_gpu_wrappers/preprocessing/highly_variable_genes`, `cpu_gpu_wrappers/preprocessing/pca`, `cpu_gpu_wrappers/preprocessing/neighbors`, `cpu_gpu_wrappers/preprocessing/harmony_integrate`, `cpu_gpu_wrappers/preprocessing/bbknn`, `cpu_gpu_wrappers/tools/leiden`, `cpu_gpu_wrappers/tools/umap`: added private workflows, moved from `openpipeline_rapids` (which removed them in `v0.2.0`), that run either the CPU (scanpy) or the GPU (rapids-singlecell) implementation of a step, selected with `--device_type`. Keeping them in this package avoids a circular dependency between `openpipeline` and `openpipeline_rapids` (PR #1225).
 
+* `cpu_gpu_wrappers/*` and the workflows with `--device_type`: bump `openpipeline_rapids` from `v0.2.0` to `v0.3.0` and add a `--managed_memory` argument. With `--device_type gpu`, a GPU step that runs out of GPU memory is now retried once with RMM managed memory, which spills to host RAM at the cost of speed. `--managed_memory` uses managed memory from the start instead (PR #1322).
+
 * `mapping/bd_rhapsody`, `workflows/ingestion/bd_rhapsody`: add `--multiple_alignment_handling` and `--multiple_alignment_gene_selection` arguments, add the `--biotype_counts` output and allow `VDJ` as `--cell_calling_data` (PR #1283).
 
 * `mapping/bd_rhapsody`: when `---memory` or `---cpus` is set, cwltool now schedules the pipeline steps within these limits instead of the resources of the host, and each step's resource requirements are capped to them instead of all being overwritten with them, so steps can run in parallel. `---cpus` is also passed to the pipeline as `Maximum_Threads` (PR #1283).
@@ -128,8 +130,6 @@
 * `integrate/harmonypy2`: added a Harmony integration component based on harmonypy 2.1.0, which follows R harmony2. In addition to the arguments of `integrate/harmonypy`, it exposes the other Harmony parameters (e.g. `--lambda`, `--sigma`, `--nclust`, `--max_iter_harmony`, `--random_state`). Note that the defaults follow R harmony2 and differ from `integrate/harmonypy` (e.g. lambda is estimated automatically) and that missing values in the covariates are not allowed (PR #1255).
 
 ## MINOR CHANGES
-
-* `cpu_gpu_wrappers/*` and the workflows with `--device_type`: bump `openpipeline_rapids` from `v0.2.0` to `v0.3.0`. With `--device_type gpu`, a GPU step that runs out of GPU memory is now retried once with RMM managed memory, which spills to host RAM at the cost of speed (PR #1322).
 
 * `correction/decontx_remove_background`: require `anndataR` `>= 1.4.0`, read the modality directly from the input `.h5mu` file and write the results in place (PR #1318).
 

@@ -15,7 +15,8 @@ workflow run_wf {
         "output_layer": "output_layer",
         "output_compression": "output_compression",
         "zero_center": "zero_center",
-        "max_value": "max_value"
+        "max_value": "max_value",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )
