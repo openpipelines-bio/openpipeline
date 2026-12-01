@@ -3440,7 +3440,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/multiomics/dimensionality_reduction",
     "viash_version" : "0.9.7",
-    "git_commit" : "ed0e7a8dff2e016fc5413000657dc6ceed53dbb6",
+    "git_commit" : "9f6cdc3658dc66ea73d2008e3c71561e27778795",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
