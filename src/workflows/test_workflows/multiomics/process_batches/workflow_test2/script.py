@@ -54,7 +54,11 @@ del output_rna.obsm["X_pca"]
 del output_rna.varm["pca_loadings"]
 del output_rna.obsm["X_umap"]
 del output_rna.layers["log_normalized"]
-assert_annotation_objects_equal(input_rna, output_rna, promote_precision=True)
+# varm["hvg"] is recomputed from the (recomputed) log-normalized layer, so allow
+# float noise (same atol that promote_precision already uses for obs/var).
+assert_annotation_objects_equal(
+    input_rna, output_rna, promote_precision=True, atol=1e-3
+)
 
 
 print("Test successful!", flush=True)
