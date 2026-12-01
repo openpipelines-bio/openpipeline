@@ -119,7 +119,7 @@ engines:
     - type: apt
       packages: [ libhdf5-dev, libgeos-dev, hdf5-tools ]
     - type: r
-      cran: [ hdf5r ]
+      cran: [ bit64 ]
       bioc: [ DESeq2, anndataR, rhdf5 ]
   test_setup:
     - type: docker

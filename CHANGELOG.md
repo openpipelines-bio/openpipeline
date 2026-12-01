@@ -131,6 +131,8 @@
 
 * `correction/decontx_remove_background`: require `anndataR` `>= 1.4.0`, read the modality directly from the input `.h5mu` file and write the results in place (PR #1318).
 
+* `differential_expression/deseq2`: read a modality from a MuData file directly with the `group` argument of `anndataR::read_h5ad` (requires `anndataR` `>= 1.4.0`), instead of first copying it to a temporary `.h5ad` file with `hdf5r` (PR #1317).
+
 * `convert/from_h5mu_or_h5ad_to_seurat`: read a modality from a MuData file directly with the `group` argument of `anndataR::read_h5ad` (requires `anndataR` `>= 1.4.0`), instead of first extracting it to a temporary `.h5ad` file (PR #1315).
 
 * `genetic_demux/souporcell`: update souporcell to `3.0` by switching the base image from `cumulusprod/souporcell:2022.12` to `quay.io/biocontainers/souporcell:3.0--hfa8f182_0` (PR #1305):

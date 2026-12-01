@@ -459,9 +459,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Dries De Maeyer, Robrecht Cannoodt"
 LABEL org.opencontainers.image.description="Companion container for running component filter filter_with_counts"
-LABEL org.opencontainers.image.created="2026-11-30T12:05:45Z"
+LABEL org.opencontainers.image.created="2026-12-01T08:28:39Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="3e738924671f4c7b7059601deb3846ac22c46ab7"
+LABEL org.opencontainers.image.revision="c035a790bc6d5de8f2f9c064b968df46d2dd4ea1"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
