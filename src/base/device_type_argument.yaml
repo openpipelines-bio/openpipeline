@@ -19,3 +19,11 @@ arguments:
       GPU processes also need the container runtime to be given access to the
       devices, which is done by adding `-c src/workflows/utils/gpu.config` to
       the Nextflow command.
+  - name: "--managed_memory"
+    type: boolean_true
+    description: |
+      Only used with `--device_type gpu`. Allocate GPU memory with RMM managed
+      memory from the start. Managed memory lets data that does not fit in VRAM
+      spill to host RAM, at the cost of speed. By default, each GPU step runs
+      with regular GPU memory and only switches to managed memory, retrying
+      once, if the GPU runs out of memory.

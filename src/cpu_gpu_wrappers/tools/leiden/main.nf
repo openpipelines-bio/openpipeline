@@ -18,7 +18,8 @@ workflow run_wf {
         "n_iterations": "n_iterations",
         "random_state": "random_state",
         "theta": "theta",
-        "use_weights": "use_weights"
+        "use_weights": "use_weights",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )

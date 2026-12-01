@@ -98,7 +98,8 @@ workflow run_wf {
           "input": "input",
           "modality": "modality",
           "n_top_features": "n_hvg",
-          "device_type": "device_type"
+          "device_type": "device_type",
+          "managed_memory": "managed_memory"
         ],
         args: [
           "input_layer": "_log_normalized",
@@ -141,7 +142,8 @@ workflow run_wf {
           "lr_factor": state.scvi_lr_factor,
           "lr_patience": state.scvi_lr_patience,
           "sanitize_ensembl_ids": state.sanitize_ensembl_ids,
-          "device_type": state.device_type
+          "device_type": state.device_type,
+          "managed_memory": state.managed_memory
         ]},
         args: [
           "var_input": "_common_hvg",

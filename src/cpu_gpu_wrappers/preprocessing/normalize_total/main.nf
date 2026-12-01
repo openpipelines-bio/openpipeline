@@ -16,7 +16,8 @@ workflow run_wf {
         "output_compression": "output_compression",
         "target_sum": "target_sum",
         "exclude_highly_expressed": "exclude_highly_expressed",
-        "max_fraction": "max_fraction"
+        "max_fraction": "max_fraction",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )

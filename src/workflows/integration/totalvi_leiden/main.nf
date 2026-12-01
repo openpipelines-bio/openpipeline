@@ -48,7 +48,8 @@ workflow run_wf {
         "obsm_umap": state.obsm_umap,
         "obsm_input": state.obsm_integrated,
         "output": state.workflow_output,
-        "device_type": state.device_type
+        "device_type": state.device_type,
+        "managed_memory": state.managed_memory
       ]},
       toState: ["output": "output"],
     )

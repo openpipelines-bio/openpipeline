@@ -24,7 +24,8 @@ workflow run_wf {
         "obsm_input": "obsm_input",
         "output": "workflow_output",
         "modality": "modality",
-        "device_type": "device_type"
+        "device_type": "device_type",
+        "managed_memory": "managed_memory"
       ],
       toState: ["input": "output"]
     )
@@ -37,6 +38,7 @@ workflow run_wf {
         "resolution": "leiden_resolution",
         "modality": "modality",
         "device_type": "device_type",
+        "managed_memory": "managed_memory",
       ],
       toState: ["input": "output"]
     )
@@ -60,6 +62,7 @@ workflow run_wf {
           "obsm_output": "obsm_umap",
           "modality": "modality",
           "device_type": "device_type",
+          "managed_memory": "managed_memory",
         ],
       args: ["output_compression": "gzip"],
       toState: ["input": "output"]

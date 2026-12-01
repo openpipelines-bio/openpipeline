@@ -20,7 +20,8 @@ workflow run_wf {
         "flavor": "flavor",
         "n_clusters": "n_clusters",
         "max_iter_harmony": "max_iter_harmony",
-        "random_state": "random_state"
+        "random_state": "random_state",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )

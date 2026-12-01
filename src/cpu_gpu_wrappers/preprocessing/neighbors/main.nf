@@ -21,7 +21,8 @@ workflow run_wf {
         "n_pcs": "n_pcs",
         "algorithm": "algorithm",
         "method": "method",
-        "random_state": "random_state"
+        "random_state": "random_state",
+        "managed_memory": "managed_memory"
       ],
       toState: ["output": "output"]
     )
