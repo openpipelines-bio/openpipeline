@@ -453,9 +453,9 @@ RUN DEBIAN_FRONTEND=noninteractive apt update \
 
 LABEL org.opencontainers.image.authors="Vladimir Shitov"
 LABEL org.opencontainers.image.description="Companion container for running component demux cellranger_atac_mkfastq"
-LABEL org.opencontainers.image.created="2026-12-02T12:47:21Z"
+LABEL org.opencontainers.image.created="2026-12-02T13:29:58Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="3932ce2eb31d73760bb4868418d30b37d495bc0f"
+LABEL org.opencontainers.image.revision="ecc6cba06ede0b40f4cd594efeb424ef28e3414f"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER

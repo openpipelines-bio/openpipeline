@@ -3670,7 +3670,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/integration/totalvi_scarches_leiden",
     "viash_version" : "0.9.7",
-    "git_commit" : "3932ce2eb31d73760bb4868418d30b37d495bc0f",
+    "git_commit" : "ecc6cba06ede0b40f4cd594efeb424ef28e3414f",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
