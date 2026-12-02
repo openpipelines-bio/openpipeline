@@ -462,9 +462,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Dries Schaumont, Angela Oliveira Pisco, Robrecht Cannoodt, Dries De Maeyer, Dorien Roosen"
 LABEL org.opencontainers.image.description="Companion container for running component mapping cellranger_multi"
-LABEL org.opencontainers.image.created="2026-12-02T10:08:53Z"
+LABEL org.opencontainers.image.created="2026-12-02T12:47:25Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="4c4abb8f7aa2d4cc50baa6477258dc0fd995cd3a"
+LABEL org.opencontainers.image.revision="3932ce2eb31d73760bb4868418d30b37d495bc0f"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER

@@ -3695,7 +3695,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/annotate/azimuth_panhuman",
     "viash_version" : "0.9.7",
-    "git_commit" : "4c4abb8f7aa2d4cc50baa6477258dc0fd995cd3a",
+    "git_commit" : "3932ce2eb31d73760bb4868418d30b37d495bc0f",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
