@@ -457,9 +457,9 @@ RUN pip install --no-cache-dir tiledbsoma==2.2.0 && \
 patch -p1 -d "$(python -c 'import site; print(site.getsitepackages()[0])')" < /opt/tiledbsoma.patch
 LABEL org.opencontainers.image.authors="Dries Schaumont"
 LABEL org.opencontainers.image.description="Companion container for running component tiledb move_mudata_obsm_to_tiledb"
-LABEL org.opencontainers.image.created="2026-12-01T14:58:17Z"
+LABEL org.opencontainers.image.created="2026-12-02T10:08:55Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="e02e124560ec1c0814f89229122456b7f9e866a2"
+LABEL org.opencontainers.image.revision="4c4abb8f7aa2d4cc50baa6477258dc0fd995cd3a"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER

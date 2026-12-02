@@ -3514,7 +3514,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/mapping/cellranger_count",
     "viash_version" : "0.9.7",
-    "git_commit" : "e02e124560ec1c0814f89229122456b7f9e866a2",
+    "git_commit" : "4c4abb8f7aa2d4cc50baa6477258dc0fd995cd3a",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
