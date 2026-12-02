@@ -462,9 +462,9 @@ RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TR
 
 LABEL org.opencontainers.image.authors="Jakub Majercik, Dorien Roosen"
 LABEL org.opencontainers.image.description="Companion container for running component differential_expression deseq2"
-LABEL org.opencontainers.image.created="2026-12-01T19:45:00Z"
+LABEL org.opencontainers.image.created="2026-12-02T10:09:27Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="12af0134d258d0be4f833cc63471cc6decb22040"
+LABEL org.opencontainers.image.revision="f21136117682a1ff7c95731c641ce367cc910a85"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

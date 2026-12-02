@@ -3404,7 +3404,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/prot/prot_multisample",
     "viash_version" : "0.9.7",
-    "git_commit" : "12af0134d258d0be4f833cc63471cc6decb22040",
+    "git_commit" : "f21136117682a1ff7c95731c641ce367cc910a85",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
