@@ -1,53 +1,30 @@
 name: "cellranger_count"
 namespace: "mapping"
-version: "v4.2.0"
+version: "v5.0.0"
 authors:
 - name: "Angela Oliveira Pisco"
   roles:
   - "author"
   info:
-    role: "Contributor"
     links:
       github: "aopisco"
       orcid: "0000-0003-0142-2355"
       linkedin: "aopisco"
-    organizations:
-    - name: "Insitro"
-      href: "https://insitro.com"
-      role: "Director of Computational Biology"
-    - name: "Open Problems"
-      href: "https://openproblems.bio"
-      role: "Core Member"
 - name: "Samuel D'Souza"
   roles:
   - "author"
   info:
-    role: "Contributor"
     links:
       github: "srdsam"
       linkedin: "samuel-d-souza-887023150/"
-    organizations:
-    - name: "Chan Zuckerberg Biohub"
-      href: "https://www.czbiohub.org"
-      role: "Data Engineer"
 - name: "Robrecht Cannoodt"
   roles:
   - "author"
-  - "maintainer"
   info:
-    role: "Core Team Member"
     links:
-      email: "robrecht@data-intuitive.com"
       github: "rcannood"
       orcid: "0000-0003-3641-729X"
       linkedin: "robrechtcannoodt"
-    organizations:
-    - name: "Data Intuitive"
-      href: "https://www.data-intuitive.com"
-      role: "Data Science Engineer"
-    - name: "Open Problems"
-      href: "https://openproblems.bio"
-      role: "Core Member"
 argument_groups:
 - name: "Inputs"
   arguments:
@@ -132,13 +109,12 @@ argument_groups:
       \ Cell 3'\n- fiveprime: Single Cell 5'\n- SC3Pv1: Single Cell 3' v1 \n  NOTE:\
       \ this mode cannot be auto-detected. It must be set explicitly with this option.\n\
       - SC3Pv2: Single Cell 3' v2\n- SC3Pv3: Single Cell 3' v3\n- SC3Pv4: Single Cell\
-      \ 3' v4\n- SC3Pv3LT: Single Cell 3' v3 LT\n- SC3Pv3HT: Single Cell 3' v3 HT\n\
-      - SC5P-R2-v3: Single Cell 5', paired-end/R2-only\n- SC5P-PE-v3: Single Cell\
-      \ 5' paired-end v3 (GEM-X)\n- SC5P-PE: Single Cell 5' paired-end\n- SC5P-R2:\
-      \ Single Cell 5' R2-only\n- SC-FB: Single Cell Antibody-only 3' v2 or 5'\n-\
-      \ ARC-v1: for analyzing the Gene Expression portion of Multiome data. \n  NOTE:\
-      \ when the pipeline auto-detects ARC-v1 chemistry, an error is triggered.\n\
-      See https://kb.10xgenomics.com/hc/en-us/articles/115003764132-How-does-Cell-Ranger-auto-detect-chemistry-\
+      \ 3' v4\n- SC3Pv3HT: Single Cell 3' v3 HT\n- SC5P-R2-v3: Single Cell 5', paired-end/R2-only\n\
+      - SC5P-PE-v3: Single Cell 5' paired-end v3 (GEM-X)\n- SC5P-PE: Single Cell 5'\
+      \ paired-end\n- SC5P-R2: Single Cell 5' R2-only\n- SC5PHT: Single Cell 5' HT\n\
+      - SC-FB: Single Cell Antibody-only 3' v2 or 5'\n- ARC-v1: for analyzing the\
+      \ Gene Expression portion of Multiome data. \n  NOTE: when the pipeline auto-detects\
+      \ ARC-v1 chemistry, an error is triggered.\nSee https://kb.10xgenomics.com/hc/en-us/articles/115003764132-How-does-Cell-Ranger-auto-detect-chemistry-\
       \ for more information.\n"
     info: null
     default:
@@ -152,12 +128,12 @@ argument_groups:
     - "SC3Pv2"
     - "SC3Pv3"
     - "SC3Pv4"
-    - "SC3Pv3LT"
     - "SC3Pv3HT"
     - "SC5P-PE-v3"
     - "SC5P-PE"
     - "SC5P-R2"
     - "SC5P-R2-v3"
+    - "SC5PHT"
     - "SC-FB"
     - "ARC-v1"
     direction: "input"
@@ -175,14 +151,29 @@ argument_groups:
     multiple_sep: ";"
   - type: "string"
     name: "--cell_annotation_model"
-    description: "\"Cell annotation model to use. If auto, uses the default model\
-      \ for the species.\nIf not given, does not run cell annotation.\"\n"
+    description: "Cell annotation model to use. Valid model names are auto, human_pca_v1_beta\
+      \ (10x human cloud model)\nand mouse_pca_v1_beta (10x mouse cloud model); the\
+      \ cloud-based models require a 10x Cloud Analysis token.\nThe Pan-Human Azimuth\
+      \ model (human samples only) runs locally and does not require a model name\
+      \ or\ncloud token. If this option is omitted or set to auto, uses the default\
+      \ model for the species.\nUse --disable_cell_annotation to turn off cell annotation\
+      \ altogether.\n"
     info: null
     required: false
     choices:
     - "auto"
     - "human_pca_v1_beta"
     - "mouse_pca_v1_beta"
+    direction: "input"
+    multiple: false
+    multiple_sep: ";"
+  - type: "boolean"
+    name: "--disable_cell_annotation"
+    description: "Disable cell type annotation. Note that from Cell Ranger 10.1 onwards,\
+      \ cell annotation\nusing the local Pan-Human Azimuth model is performed by default\
+      \ for human samples.\n"
+    info: null
+    required: false
     direction: "input"
     multiple: false
     multiple_sep: ";"
@@ -287,6 +278,11 @@ status: "enabled"
 scope:
   image: "public"
   target: "public"
+repositories:
+- type: "vsh"
+  name: "openpipeline_rapids"
+  repo: "openpipeline_rapids"
+  tag: "v0.3.0"
 license: "MIT"
 links:
   repository: "https://github.com/openpipelines-bio/openpipeline"
@@ -365,14 +361,17 @@ runners:
 engines:
 - type: "docker"
   id: "docker"
-  image: "ghcr.io/data-intuitive/cellranger:9.0"
-  target_tag: "v4.2.0"
+  image: "quay.io/nf-core/cellranger:10.1.0"
+  target_tag: "v5.0.0"
   namespace_separator: "/"
   setup:
+  - type: "apt"
+    packages:
+    - "procps"
+    interactive: false
   - type: "docker"
     run:
-    - "DEBIAN_FRONTEND=noninteractive apt update && \\\napt upgrade -y && apt install\
-      \ -y procps && rm -rf /var/lib/apt/lists/*\n"
+    - "cellranger telemetry disable"
   test_setup:
   - type: "apt"
     packages:
@@ -394,11 +393,12 @@ build_info:
   output: "target/nextflow/mapping/cellranger_count"
   executable: "target/nextflow/mapping/cellranger_count/main.nf"
   viash_version: "0.9.7"
-  git_commit: "2d2f4d2102586819a8e5382a3e0b7c38c4f9780b"
+  git_commit: "5271829ce4e248f3ddb8068164c3b7cc09ae725a"
   git_remote: "https://github.com/openpipelines-bio/openpipeline"
-  git_tag: "v4.1.0-1-g2d2f4d21025"
+  git_tag: "v4.2.0"
 package_config:
   name: "openpipeline"
+  version: "v5.0.0"
   summary: "Best-practice workflows for single-cell multi-omics analyses.\n"
   description: "OpenPipelines are extensible single cell analysis pipelines for reproducible\
     \ and large-scale single cell processing using [Viash](https://viash.io) and [Nextflow](https://www.nextflow.io/).\n\
@@ -419,6 +419,15 @@ package_config:
     - path: "src/workflows/utils/labels_ci.config"
       description: "Adds the correct memory and CPU labels when running on the Viash\
         \ Hub CI."
+    - path: "src/workflows/utils/gpu.config"
+      description: "Passes the host's NVIDIA devices into GPU-labelled processes.\
+        \ The Viash Hub CI has a GPU available; the GitHub Actions runners do not\
+        \ and omit this file."
+  repositories:
+  - type: "vsh"
+    name: "openpipeline_rapids"
+    repo: "openpipeline_rapids"
+    tag: "v0.3.0"
   viash_version: "0.9.7"
   source: "src"
   target: "target"
@@ -426,8 +435,8 @@ package_config:
   - ".resources += {path: '/src/workflows/utils/labels.config', dest: 'nextflow_labels.config'}\n\
     .runners[.type == 'nextflow'].config.script := 'includeConfig(\"nextflow_labels.config\"\
     )'"
-  - ".version := \"v4.2.0\""
-  - ".engines[.type == 'docker'].target_tag := 'v4.2.0'"
+  - ".version := \"v5.0.0\""
+  - ".engines[.type == 'docker'].target_tag := 'v5.0.0'"
   keywords:
   - "single-cell"
   - "multimodal"

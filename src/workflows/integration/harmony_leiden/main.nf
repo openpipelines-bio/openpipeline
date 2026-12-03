@@ -39,15 +39,17 @@ workflow run_wf {
         "input": "output",
       ]
     )
-    // run harmonypy
-    | harmonypy.run(
+    // run Harmony integration
+    | harmony_integrate_cpu_or_gpu.run(
       fromState: [
           "input": "input",
           "modality": "modality",
           "obsm_input": "embedding",
           "obs_covariates": "obs_covariates",
           "obsm_output": "obsm_integrated",
-          "theta": "theta"
+          "theta": "theta",
+          "device_type": "device_type",
+          "managed_memory": "managed_memory"
       ],
       toState: ["input": "output"]
     )
@@ -63,6 +65,8 @@ workflow run_wf {
         "leiden_resolution": "leiden_resolution",
         "obs_cluster": "obs_cluster",
         "obsm_umap": "obsm_umap",
+        "device_type": "device_type",
+        "managed_memory": "managed_memory",
       ],
       toState: ["output": "output"]
     )

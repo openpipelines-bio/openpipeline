@@ -53,16 +53,16 @@
         },
         "zero_center": {
           "type": "boolean",
-          "description": "If set, omit zero-centering variables, which allows to handle sparse input efficiently.",
-          "help_text": "Type: `boolean_false`, multiple: `False`, default: `true`. ",
+          "description": "If true, center the data to zero mean before scaling",
+          "help_text": "Type: `boolean`, multiple: `False`, default: `true`. ",
           "default": true
         },
         "output": {
           "type": "string",
           "format": "path",
           "description": "Output h5mu file.",
-          "help_text": "Type: `file`, multiple: `False`, required, default: `\"output.h5mu\"`, direction: `output`. ",
-          "default": "output.h5mu"
+          "help_text": "Type: `file`, multiple: `False`, required, default: `\"$id.$key.output.h5mu\"`, direction: `output`, example: `\"output.h5mu\"`. ",
+          "default": "$id.$key.output.h5mu"
         },
         "output_compression": {
           "type": "string",

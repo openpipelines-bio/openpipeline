@@ -9,9 +9,7 @@ info:
       namespace: test_workflows/annotation
 authors:
   - __merge__: /src/authors/dorien_roosen.yaml
-    roles: [ author, maintainer ]
-  - __merge__: /src/authors/weiwei_schultz.yaml
-    roles: [ contributor ]
+    roles: [ author ]
 
 argument_groups:
   - name: Query Input
@@ -171,6 +169,7 @@ argument_groups:
         choices: ["gzip", "lzf"]
         required: false
         example: "gzip"
+  - __merge__: /src/base/device_type_argument.yaml
 
 dependencies:
   - name: workflows/integration/harmony_leiden
@@ -178,9 +177,11 @@ dependencies:
   - name: labels_transfer/knn
   - name: workflows/multiomics/split_h5mu
   - name: dataflow/concatenate_h5mu
-  - name: dimred/pca
+  - name: cpu_gpu_wrappers/preprocessing/pca
+    alias: pca_cpu_or_gpu
   - name: feature_annotation/align_query_reference
-  - name: feature_annotation/highly_variable_features_scanpy
+  - name: cpu_gpu_wrappers/preprocessing/highly_variable_genes
+    alias: highly_variable_features_cpu_or_gpu
   - name: transform/delete_layer
   - name: workflows/multiomics/split_modalities
   - name: dataflow/merge

@@ -5,7 +5,7 @@ description: |
   Converts a 10x mtx into an h5mu file.
 authors:
   - __merge__: /src/authors/robrecht_cannoodt.yaml
-    roles: [ maintainer ]
+    roles: [ author ]
 arguments:
   - name: "--input"
     alternatives: ["-i"]
@@ -32,7 +32,7 @@ test_resources:
   - path: /resources_test/pbmc_1k_protein_v3
 engines:
   - type: docker
-    image: python:3.11-slim
+    image: python:3.12-slim
     setup:
       - type: apt
         packages: 

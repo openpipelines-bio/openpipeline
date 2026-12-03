@@ -6,8 +6,6 @@ authors:
     roles: [ author ]
   - __merge__: /src/authors/dorien_roosen.yaml
     roles: [ author ]
-  - __merge__: /src/authors/weiwei_schultz.yaml
-    roles: [ contributor ]
 
 description: |
   Calculates the score of a set of genes for each cell, as implemented by scanpy. 
@@ -128,7 +126,7 @@ test_resources:
 
 engines:
 - type: docker
-  image: python:3.11
+  image: python:3.12
   setup:
     - type: python
       __merge__: [ /src/base/requirements/scanpy.yaml, /src/base/requirements/anndata_mudata.yaml ]

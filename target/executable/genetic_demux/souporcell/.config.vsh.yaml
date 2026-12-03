@@ -1,20 +1,15 @@
 name: "souporcell"
 namespace: "genetic_demux"
-version: "v4.2.0"
+version: "v5.0.0"
 authors:
 - name: "Xichen Wu"
   roles:
   - "author"
   info:
-    role: "Contributor"
     links:
       github: "wxicu"
       linkedin: "xichen-wu"
       orcid: "0009-0008-2168-4508"
-    organizations:
-    - name: "Helmholtz Munich"
-      href: "https://www.helmholtz-munich.de"
-      role: "Student Assistant"
 argument_groups:
 - name: "Input"
   arguments:
@@ -81,9 +76,31 @@ argument_groups:
     default:
     - 2
     required: false
+    choices:
+    - 1
+    - 2
     direction: "input"
     multiple: false
     multiple_sep: ";"
+  - type: "string"
+    name: "--clustering_method"
+    description: "Clustering method: expectation maximization (em) or k harmonic means\
+      \ (khm).\nWhen not specified, souporcell uses its default (em). For datasets\
+      \ with more than 16 donors,\nkhm in combination with --souporcell3 is recommended.\n"
+    info: null
+    required: false
+    choices:
+    - "em"
+    - "khm"
+    direction: "input"
+    multiple: false
+    multiple_sep: ";"
+  - type: "boolean_true"
+    name: "--souporcell3"
+    description: "Use souporcell3, which iterates multiple times to refine the results.\n\
+      Suitable for datasets with a high number of donors (>16).\n"
+    info: null
+    direction: "input"
   - type: "integer"
     name: "--min_alt"
     description: "min alt to use locus"
@@ -116,8 +133,9 @@ argument_groups:
     multiple_sep: ";"
   - type: "integer"
     name: "--restarts"
-    description: "number of restarts in clustering, when there are > 12 clusters we\
-      \ recommend increasing this to avoid local minima"
+    description: "Number of restarts in clustering, when there are > 12 clusters we\
+      \ recommend increasing this to avoid local minima.\nWhen not specified, souporcell\
+      \ uses its default (100).\n"
     info: null
     required: false
     direction: "input"
@@ -150,22 +168,50 @@ argument_groups:
     multiple_sep: ";"
   - type: "string"
     name: "--known_genotypes_sample_names"
-    description: "which samples in population vcf from known genotypes option represent\
-      \ the donors in your sample"
+    description: "Which samples in the population vcf from the known genotypes option\
+      \ represent the donors in your sample.\nThe number of sample names must be equal\
+      \ to the number of clusters.\n"
     info: null
+    required: false
+    direction: "input"
+    multiple: true
+    multiple_sep: ";"
+  - type: "boolean_true"
+    name: "--skip_remap"
+    description: "dont remap with minimap2 (not recommended unless in conjunction\
+      \ with --common_variants)"
+    info: null
+    direction: "input"
+  - type: "string"
+    name: "--max_base_mem"
+    description: "Maximum number of target bases loaded into RAM by minimap2 for indexing\
+      \ (minimap2 -I).\nIncrease this when minimap2 splits the index, which interferes\
+      \ with the retagging step.\n"
+    info: null
+    example:
+    - "4G"
     required: false
     direction: "input"
     multiple: false
     multiple_sep: ";"
   - type: "boolean_true"
-    name: "--skip_remap"
-    description: "dont remap with minimap2 (not recommended unless in conjunction\
-      \ with --common_variants"
+    name: "--no_umi"
+    description: "Set if your BAM file has no UMI tag. Overrides --umi_tag."
     info: null
     direction: "input"
+  - type: "string"
+    name: "--umi_tag"
+    description: "The BAM tag containing the UMI."
+    info: null
+    default:
+    - "UB"
+    required: false
+    direction: "input"
+    multiple: false
+    multiple_sep: ";"
   - type: "boolean_true"
     name: "--ignore"
-    description: "set to True to ignore data error assertions"
+    description: "ignore data error assertions"
     info: null
     direction: "input"
 - name: "Output"
@@ -204,6 +250,11 @@ status: "enabled"
 scope:
   image: "public"
   target: "public"
+repositories:
+- type: "vsh"
+  name: "openpipeline_rapids"
+  repo: "openpipeline_rapids"
+  tag: "v0.3.0"
 license: "MIT"
 links:
   repository: "https://github.com/openpipelines-bio/openpipeline"
@@ -281,9 +332,13 @@ runners:
 engines:
 - type: "docker"
   id: "docker"
-  image: "cumulusprod/souporcell:2022.12"
-  target_tag: "v4.2.0"
+  image: "quay.io/biocontainers/souporcell:3.0--hfa8f182_0"
+  target_tag: "v5.0.0"
   namespace_separator: "/"
+  setup:
+  - type: "docker"
+    env:
+    - "BASH_ENV=/usr/local/env-activate.sh"
   entrypoint: []
   cmd: null
 build_info:
@@ -293,11 +348,12 @@ build_info:
   output: "target/executable/genetic_demux/souporcell"
   executable: "target/executable/genetic_demux/souporcell/souporcell"
   viash_version: "0.9.7"
-  git_commit: "2d2f4d2102586819a8e5382a3e0b7c38c4f9780b"
+  git_commit: "5271829ce4e248f3ddb8068164c3b7cc09ae725a"
   git_remote: "https://github.com/openpipelines-bio/openpipeline"
-  git_tag: "v4.1.0-1-g2d2f4d21025"
+  git_tag: "v4.2.0"
 package_config:
   name: "openpipeline"
+  version: "v5.0.0"
   summary: "Best-practice workflows for single-cell multi-omics analyses.\n"
   description: "OpenPipelines are extensible single cell analysis pipelines for reproducible\
     \ and large-scale single cell processing using [Viash](https://viash.io) and [Nextflow](https://www.nextflow.io/).\n\
@@ -318,6 +374,15 @@ package_config:
     - path: "src/workflows/utils/labels_ci.config"
       description: "Adds the correct memory and CPU labels when running on the Viash\
         \ Hub CI."
+    - path: "src/workflows/utils/gpu.config"
+      description: "Passes the host's NVIDIA devices into GPU-labelled processes.\
+        \ The Viash Hub CI has a GPU available; the GitHub Actions runners do not\
+        \ and omit this file."
+  repositories:
+  - type: "vsh"
+    name: "openpipeline_rapids"
+    repo: "openpipeline_rapids"
+    tag: "v0.3.0"
   viash_version: "0.9.7"
   source: "src"
   target: "target"
@@ -325,8 +390,8 @@ package_config:
   - ".resources += {path: '/src/workflows/utils/labels.config', dest: 'nextflow_labels.config'}\n\
     .runners[.type == 'nextflow'].config.script := 'includeConfig(\"nextflow_labels.config\"\
     )'"
-  - ".version := \"v4.2.0\""
-  - ".engines[.type == 'docker'].target_tag := 'v4.2.0'"
+  - ".version := \"v5.0.0\""
+  - ".engines[.type == 'docker'].target_tag := 'v5.0.0'"
   keywords:
   - "single-cell"
   - "multimodal"

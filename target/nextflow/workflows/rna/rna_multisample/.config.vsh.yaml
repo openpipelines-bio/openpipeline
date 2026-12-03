@@ -1,52 +1,29 @@
 name: "rna_multisample"
 namespace: "workflows/rna"
-version: "v4.2.0"
+version: "v5.0.0"
 authors:
 - name: "Dries De Maeyer"
   roles:
   - "author"
   info:
-    role: "Core Team Member"
     links:
-      email: "ddemaeyer@gmail.com"
       github: "ddemaeyer"
       linkedin: "dries-de-maeyer-b46a814"
-    organizations:
-    - name: "Janssen Pharmaceuticals"
-      href: "https://www.janssen.com"
-      role: "Principal Scientist"
 - name: "Robrecht Cannoodt"
   roles:
   - "author"
-  - "maintainer"
   info:
-    role: "Core Team Member"
     links:
-      email: "robrecht@data-intuitive.com"
       github: "rcannood"
       orcid: "0000-0003-3641-729X"
       linkedin: "robrechtcannoodt"
-    organizations:
-    - name: "Data Intuitive"
-      href: "https://www.data-intuitive.com"
-      role: "Data Science Engineer"
-    - name: "Open Problems"
-      href: "https://openproblems.bio"
-      role: "Core Member"
 - name: "Dries Schaumont"
   roles:
   - "author"
   info:
-    role: "Core Team Member"
     links:
-      email: "dries@data-intuitive.com"
       github: "DriesSchaumont"
       orcid: "0000-0002-4389-0440"
-      linkedin: "dries-schaumont"
-    organizations:
-    - name: "Data Intuitive"
-      href: "https://www.data-intuitive.com"
-      role: "Data Scientist"
 argument_groups:
 - name: "Inputs"
   arguments:
@@ -339,10 +316,48 @@ argument_groups:
     direction: "input"
     multiple: false
     multiple_sep: ";"
-  - type: "boolean_false"
+  - type: "boolean"
     name: "--scaling_zero_center"
-    description: "If set, omit zero-centering variables, which allows to handle sparse\
-      \ input efficiently.\""
+    description: "If true, center the data to zero mean before scaling. Set to false\
+      \ to omit zero-centering, which allows sparse input to be handled efficiently."
+    info: null
+    default:
+    - true
+    required: false
+    direction: "input"
+    multiple: false
+    multiple_sep: ";"
+- name: "Compute"
+  description: "Options controlling which implementation of each step runs."
+  arguments:
+  - type: "string"
+    name: "--device_type"
+    description: "Which implementation to use for the steps that have both a CPU and\
+      \ a GPU\nvariant (normalization, log1p, scaling, highly variable features, PCA,\n\
+      neighbors, BBKNN, Harmony, Leiden clustering and UMAP):\n\n  * `cpu` (default):\
+      \ the scanpy implementation.\n  * `gpu`: the rapids-singlecell implementation\
+      \ from the\n    `openpipeline_rapids` package.\n\nSelecting `gpu` requires a\
+      \ CUDA-capable NVIDIA GPU on every executor that\nruns a GPU-labelled process;\
+      \ there is no automatic fallback to CPU. The\nGPU processes also need the container\
+      \ runtime to be given access to the\ndevices, which is done by adding `-c src/workflows/utils/gpu.config`\
+      \ to\nthe Nextflow command.\n"
+    info: null
+    default:
+    - "cpu"
+    required: false
+    choices:
+    - "cpu"
+    - "gpu"
+    direction: "input"
+    multiple: false
+    multiple_sep: ";"
+  - type: "boolean_true"
+    name: "--managed_memory"
+    description: "Only used with `--device_type gpu`. Allocate GPU memory with RMM\
+      \ managed\nmemory from the start. Managed memory lets data that does not fit\
+      \ in VRAM\nspill to host RAM, at the cost of speed. By default, each GPU step\
+      \ runs\nwith regular GPU memory and only switches to managed memory, retrying\n\
+      once, if the GPU runs out of memory."
     info: null
     direction: "input"
 resources:
@@ -361,16 +376,23 @@ test_resources:
   path: "test.nf"
   is_executable: true
   entrypoint: "test_wf"
+- type: "nextflow_script"
+  path: "test.nf"
+  is_executable: true
+  entrypoint: "test_gpu_wf"
 - type: "file"
   path: "concat_test_data"
 info:
   image: "/images/concepts/fig_workflow_multiomics_rna_multisample.svg"
+  gpu_tests:
+  - "test_gpu_wf"
 status: "enabled"
 scope:
   image: "public"
   target: "public"
 dependencies:
-- name: "feature_annotation/highly_variable_features_scanpy"
+- name: "cpu_gpu_wrappers/preprocessing/highly_variable_genes"
+  alias: "highly_variable_features_cpu_or_gpu"
   repository:
     type: "local"
 - name: "workflows/qc/qc"
@@ -380,12 +402,18 @@ dependencies:
 - name: "metadata/add_id"
   repository:
     type: "local"
-- name: "transform/scale"
+- name: "cpu_gpu_wrappers/preprocessing/scale"
+  alias: "scale_cpu_or_gpu"
   repository:
     type: "local"
 - name: "workflows/rna/log_normalize"
   repository:
     type: "local"
+repositories:
+- type: "vsh"
+  name: "openpipeline_rapids"
+  repo: "openpipeline_rapids"
+  tag: "v0.3.0"
 license: "MIT"
 links:
   repository: "https://github.com/openpipelines-bio/openpipeline"
@@ -461,17 +489,18 @@ build_info:
   output: "target/nextflow/workflows/rna/rna_multisample"
   executable: "target/nextflow/workflows/rna/rna_multisample/main.nf"
   viash_version: "0.9.7"
-  git_commit: "2d2f4d2102586819a8e5382a3e0b7c38c4f9780b"
+  git_commit: "5271829ce4e248f3ddb8068164c3b7cc09ae725a"
   git_remote: "https://github.com/openpipelines-bio/openpipeline"
-  git_tag: "v4.1.0-1-g2d2f4d21025"
+  git_tag: "v4.2.0"
   dependencies:
-  - "target/nextflow/feature_annotation/highly_variable_features_scanpy"
+  - "target/_private/nextflow/cpu_gpu_wrappers/preprocessing/highly_variable_genes"
   - "target/nextflow/workflows/qc/qc"
   - "target/nextflow/metadata/add_id"
-  - "target/nextflow/transform/scale"
+  - "target/_private/nextflow/cpu_gpu_wrappers/preprocessing/scale"
   - "target/_private/nextflow/workflows/rna/log_normalize"
 package_config:
   name: "openpipeline"
+  version: "v5.0.0"
   summary: "Best-practice workflows for single-cell multi-omics analyses.\n"
   description: "OpenPipelines are extensible single cell analysis pipelines for reproducible\
     \ and large-scale single cell processing using [Viash](https://viash.io) and [Nextflow](https://www.nextflow.io/).\n\
@@ -492,6 +521,15 @@ package_config:
     - path: "src/workflows/utils/labels_ci.config"
       description: "Adds the correct memory and CPU labels when running on the Viash\
         \ Hub CI."
+    - path: "src/workflows/utils/gpu.config"
+      description: "Passes the host's NVIDIA devices into GPU-labelled processes.\
+        \ The Viash Hub CI has a GPU available; the GitHub Actions runners do not\
+        \ and omit this file."
+  repositories:
+  - type: "vsh"
+    name: "openpipeline_rapids"
+    repo: "openpipeline_rapids"
+    tag: "v0.3.0"
   viash_version: "0.9.7"
   source: "src"
   target: "target"
@@ -499,7 +537,7 @@ package_config:
   - ".resources += {path: '/src/workflows/utils/labels.config', dest: 'nextflow_labels.config'}\n\
     .runners[.type == 'nextflow'].config.script := 'includeConfig(\"nextflow_labels.config\"\
     )'"
-  - ".version := \"v4.2.0\""
+  - ".version := \"v5.0.0\""
   keywords:
   - "single-cell"
   - "multimodal"

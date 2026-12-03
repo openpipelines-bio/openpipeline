@@ -1,33 +1,21 @@
 name: "lianapy"
 namespace: "interpret"
-version: "v4.2.0"
+version: "v5.0.0"
 authors:
 - name: "Mauro Saporita"
   roles:
   - "author"
   info:
-    role: "Contributor"
     links:
-      email: "maurosaporita@gmail.com"
       github: "mauro-saporita"
       linkedin: "mauro-saporita-930b06a5"
-    organizations:
-    - name: "Ardigen"
-      href: "https://ardigen.com"
-      role: "Lead Nextflow Developer"
 - name: "Povilas Gibas"
   roles:
   - "author"
   info:
-    role: "Contributor"
     links:
-      email: "povilasgibas@gmail.com"
       github: "PoGibas"
       linkedin: "povilas-gibas"
-    organizations:
-    - name: "Ardigen"
-      href: "https://ardigen.com"
-      role: "Bioinformatician"
 argument_groups:
 - name: "Arguments"
   arguments:
@@ -245,6 +233,11 @@ status: "enabled"
 scope:
   image: "public"
   target: "public"
+repositories:
+- type: "vsh"
+  name: "openpipeline_rapids"
+  repo: "openpipeline_rapids"
+  tag: "v0.3.0"
 license: "MIT"
 links:
   repository: "https://github.com/openpipelines-bio/openpipeline"
@@ -322,8 +315,8 @@ runners:
 engines:
 - type: "docker"
   id: "docker"
-  image: "python:3.11-slim"
-  target_tag: "v4.2.0"
+  image: "python:3.12-slim"
+  target_tag: "v5.0.0"
   namespace_separator: "/"
   setup:
   - type: "apt"
@@ -333,11 +326,12 @@ engines:
   - type: "python"
     user: false
     packages:
-    - "anndata~=0.12.16"
+    - "anndata~=0.13.4"
     - "awkward"
-    - "scipy~=1.17.1"
-    - "mudata~=0.3.8"
-    - "liana~=1.7.1"
+    - "pandas>3"
+    - "scipy~=1.18.1"
+    - "mudata~=0.4.1"
+    - "liana~=2.1.1"
     script:
     - "exec(\"try:\\n  import zarr; from importlib.metadata import version\\nexcept\
       \ ModuleNotFoundError:\\n  exit(0)\\nelse:  assert int(version(\\\"zarr\\\"\
@@ -358,11 +352,12 @@ build_info:
   output: "target/executable/interpret/lianapy"
   executable: "target/executable/interpret/lianapy/lianapy"
   viash_version: "0.9.7"
-  git_commit: "2d2f4d2102586819a8e5382a3e0b7c38c4f9780b"
+  git_commit: "5271829ce4e248f3ddb8068164c3b7cc09ae725a"
   git_remote: "https://github.com/openpipelines-bio/openpipeline"
-  git_tag: "v4.1.0-1-g2d2f4d21025"
+  git_tag: "v4.2.0"
 package_config:
   name: "openpipeline"
+  version: "v5.0.0"
   summary: "Best-practice workflows for single-cell multi-omics analyses.\n"
   description: "OpenPipelines are extensible single cell analysis pipelines for reproducible\
     \ and large-scale single cell processing using [Viash](https://viash.io) and [Nextflow](https://www.nextflow.io/).\n\
@@ -383,6 +378,15 @@ package_config:
     - path: "src/workflows/utils/labels_ci.config"
       description: "Adds the correct memory and CPU labels when running on the Viash\
         \ Hub CI."
+    - path: "src/workflows/utils/gpu.config"
+      description: "Passes the host's NVIDIA devices into GPU-labelled processes.\
+        \ The Viash Hub CI has a GPU available; the GitHub Actions runners do not\
+        \ and omit this file."
+  repositories:
+  - type: "vsh"
+    name: "openpipeline_rapids"
+    repo: "openpipeline_rapids"
+    tag: "v0.3.0"
   viash_version: "0.9.7"
   source: "src"
   target: "target"
@@ -390,8 +394,8 @@ package_config:
   - ".resources += {path: '/src/workflows/utils/labels.config', dest: 'nextflow_labels.config'}\n\
     .runners[.type == 'nextflow'].config.script := 'includeConfig(\"nextflow_labels.config\"\
     )'"
-  - ".version := \"v4.2.0\""
-  - ".engines[.type == 'docker'].target_tag := 'v4.2.0'"
+  - ".version := \"v5.0.0\""
+  - ".engines[.type == 'docker'].target_tag := 'v5.0.0'"
   keywords:
   - "single-cell"
   - "multimodal"

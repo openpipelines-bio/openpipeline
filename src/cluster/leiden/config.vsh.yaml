@@ -13,7 +13,7 @@ description: |
   [Wolf18]: Wolf et al. (2018), Scanpy: large-scale single-cell gene expression data analysis, Genome Biology.  
 authors:
   - __merge__: /src/authors/dries_de_maeyer.yaml
-    roles: [ maintainer ]
+    roles: [ author ]
 arguments:
   # input
   - name: "--input"
@@ -103,7 +103,7 @@ engines:
       - type: python
         __merge__: [/src/base/requirements/anndata_mudata.yaml, /src/base/requirements/scanpy.yaml, .]
         packages:
-          - leidenalg~=0.11.0
+          - leidenalg~=0.12.0
     __merge__: [ /src/base/requirements/python_test_setup.yaml ]
 runners:
   - type: executable

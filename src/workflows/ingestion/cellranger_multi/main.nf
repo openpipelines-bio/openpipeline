@@ -79,6 +79,9 @@ workflow run_wf {
         "control_id": "control_id",
         "mhc_allele": "mhc_allele",
         "check_library_compatibility": "check_library_compatibility",
+        "skip_cell_annotation": "skip_cell_annotation",
+        "cell_annotation_model": "cell_annotation_model",
+        "tenx_cloud_token_path": "tenx_cloud_token_path",
         "output": "output_raw",
       ],
       toState: [
@@ -93,6 +96,7 @@ workflow run_wf {
         [
           "input": state.input,
           "uns_metrics": state.uns_metrics,
+          "output_filtered_data": state.output_filtered_data,
           "output_compression": "gzip"
         ]
       },
