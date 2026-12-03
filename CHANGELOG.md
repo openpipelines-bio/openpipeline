@@ -1,4 +1,4 @@
-# openpipelines x.x.x
+# openpipelines 5.0.0
 
 ## BREAKING CHANGES
 
