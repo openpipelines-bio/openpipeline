@@ -4027,7 +4027,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/ingestion/cellranger_multi",
     "viash_version" : "0.9.7",
-    "git_commit" : "f21136117682a1ff7c95731c641ce367cc910a85",
+    "git_commit" : "2fca0fcfddfa9bb517655976f5414b9ee03ad138",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

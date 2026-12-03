@@ -153,6 +153,9 @@ workflow test_gpu_wf {
         layer: "log_normalized",
         obs_covariates: "sample_id",
         embedding: "X_pca",
+        // The input already holds 'X_pca_integrated' and the GPU Harmony
+        // component does not overwrite an existing .obsm key by default.
+        obsm_integrated: "X_pca_int",
         leiden_resolution: [1.0],
         output: "foo.final.h5mu",
         device_type: "gpu"
