@@ -3369,9 +3369,9 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/metadata/join_csv",
     "viash_version" : "0.9.7",
-    "git_commit" : "5271829ce4e248f3ddb8068164c3b7cc09ae725a",
+    "git_commit" : "322c754cdaccc4f39f5ce531a938f16a98cc9c3a",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline",
-    "git_tag" : "v4.2.0"
+    "git_tag" : "v4.2.0-1-g322c754cdac"
   },
   "package_config" : {
     "name" : "openpipeline",

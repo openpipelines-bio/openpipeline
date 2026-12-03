@@ -1,8 +1,9 @@
+import os
 from mudata import read_h5mu
 import sys
 import pytest
 import pandas
-import scvi
+import torch
 
 ##VIASH START
 par = {"input": "harmony_knn/output.h5mu"}
@@ -42,7 +43,12 @@ def test_run():
     )
 
     # Test output model
-    registry = scvi.model.base.BaseModelClass.load_registry(par["model"])
+    # Load on CPU: the model may have been saved from GPU tensors,
+    # and the registry itself does not depend on the device.
+    model = torch.load(
+        os.path.join(par["model"], "model.pt"), map_location="cpu", weights_only=False
+    )
+    registry = model["attr_dict"]["registry_"]
     model_args = registry["setup_args"]
     assert registry["model_name"] == "SCANVI", (
         f"Expected model to be SCANVI, found: {registry['model_name']}."
