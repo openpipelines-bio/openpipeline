@@ -3331,7 +3331,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/dataflow/split_modalities",
     "viash_version" : "0.9.7",
-    "git_commit" : "ecc6cba06ede0b40f4cd594efeb424ef28e3414f",
+    "git_commit" : "6282083f496316ce7f6b48b836e9f3f571c26f79",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
