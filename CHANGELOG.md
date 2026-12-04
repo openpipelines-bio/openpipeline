@@ -1,3 +1,11 @@
+# openpipelines x.x.x
+
+## INTERNAL CHANGES
+
+* Bump `viash-actions` to `v7` (PR #1330).
+
+* Lock the GitHub Actions dependencies of the CI workflows in `.github/workflows/actions.lock` (generated with `gh actions-lock`), pin actions to exact version tags, and add a `verify-lockfile` workflow that checks the lockfile is up to date on every pull request (PR #1330).
+
 # openpipelines 5.0.0
 
 ## BREAKING CHANGES
