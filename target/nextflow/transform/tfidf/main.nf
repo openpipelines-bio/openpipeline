@@ -3386,7 +3386,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/transform/tfidf",
     "viash_version" : "0.9.7",
-    "git_commit" : "6282083f496316ce7f6b48b836e9f3f571c26f79",
+    "git_commit" : "9eb07a3e0667e8d43f3be6b1063562787760df98",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
