@@ -456,9 +456,9 @@ ENV PATH=/opt/cellranger-arc-2.0.2:$PATH
 COPY --from=quay.io/nf-core/cellranger-arc:2.0.2 /opt/cellranger-arc-2.0.2 /opt/cellranger-arc-2.0.2
 LABEL org.opencontainers.image.authors="Vladimir Shitov"
 LABEL org.opencontainers.image.description="Companion container for running component reference build_cellranger_arc_reference"
-LABEL org.opencontainers.image.created="2026-12-03T00:53:27Z"
+LABEL org.opencontainers.image.created="2026-12-04T03:28:58Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="2fca0fcfddfa9bb517655976f5414b9ee03ad138"
+LABEL org.opencontainers.image.revision="0c1a0f7f8191bf2455d8128c45ba4f0da2f8054b"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

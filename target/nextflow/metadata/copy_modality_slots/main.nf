@@ -3501,7 +3501,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/metadata/copy_modality_slots",
     "viash_version" : "0.9.7",
-    "git_commit" : "2fca0fcfddfa9bb517655976f5414b9ee03ad138",
+    "git_commit" : "0c1a0f7f8191bf2455d8128c45ba4f0da2f8054b",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
