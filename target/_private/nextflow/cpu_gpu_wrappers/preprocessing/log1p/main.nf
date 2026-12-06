@@ -3369,7 +3369,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/_private/nextflow/cpu_gpu_wrappers/preprocessing/log1p",
     "viash_version" : "0.9.7",
-    "git_commit" : "92c90a4d7eafeeb4fdefd8baa5458f51d4c4bed6",
+    "git_commit" : "cdb4d9d2bf7fef8276ee31b44aa30e57f4423a9f",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
