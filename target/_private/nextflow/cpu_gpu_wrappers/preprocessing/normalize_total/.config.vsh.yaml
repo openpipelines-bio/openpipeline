@@ -264,7 +264,7 @@ build_info:
   output: "target/_private/nextflow/cpu_gpu_wrappers/preprocessing/normalize_total"
   executable: "target/_private/nextflow/cpu_gpu_wrappers/preprocessing/normalize_total/main.nf"
   viash_version: "0.9.7"
-  git_commit: "cdb4d9d2bf7fef8276ee31b44aa30e57f4423a9f"
+  git_commit: "7a14f3bf8224742b91ec6125d34df81bbccf5572"
   git_remote: "https://github.com/openpipelines-bio/openpipeline"
   dependencies:
   - "target/dependencies/vsh/vsh/openpipeline_rapids/v0.3.0/nextflow/preprocessing/normalize_total"

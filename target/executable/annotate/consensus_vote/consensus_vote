@@ -458,9 +458,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Dorien Roosen"
 LABEL org.opencontainers.image.description="Companion container for running component annotate consensus_vote"
-LABEL org.opencontainers.image.created="2026-12-06T10:43:56Z"
+LABEL org.opencontainers.image.created="2026-12-07T11:55:36Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="cdb4d9d2bf7fef8276ee31b44aa30e57f4423a9f"
+LABEL org.opencontainers.image.revision="7a14f3bf8224742b91ec6125d34df81bbccf5572"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

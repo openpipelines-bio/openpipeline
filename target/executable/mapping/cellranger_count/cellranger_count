@@ -457,9 +457,9 @@ RUN apt-get update && \
 RUN cellranger telemetry disable
 LABEL org.opencontainers.image.authors="Angela Oliveira Pisco, Samuel D'Souza, Robrecht Cannoodt"
 LABEL org.opencontainers.image.description="Companion container for running component mapping cellranger_count"
-LABEL org.opencontainers.image.created="2026-12-06T10:43:53Z"
+LABEL org.opencontainers.image.created="2026-12-07T11:55:34Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="cdb4d9d2bf7fef8276ee31b44aa30e57f4423a9f"
+LABEL org.opencontainers.image.revision="7a14f3bf8224742b91ec6125d34df81bbccf5572"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
