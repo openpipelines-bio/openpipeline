@@ -446,7 +446,7 @@ function ViashDockerfile {
 
   if [[ "$engine_id" == "docker" ]]; then
     cat << 'VIASHDOCKER'
-FROM rocker/r2u:24.04
+FROM rocker/r2u:26.04
 ENTRYPOINT []
 ENV RETICULATE_PYTHON=/usr/bin/python
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
@@ -466,9 +466,9 @@ RUN pip install --user --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Dorien Roosen"
 LABEL org.opencontainers.image.description="Companion container for running component annotate singler"
-LABEL org.opencontainers.image.created="2026-12-04T11:41:04Z"
+LABEL org.opencontainers.image.created="2026-12-08T13:08:09Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="9eb07a3e0667e8d43f3be6b1063562787760df98"
+LABEL org.opencontainers.image.revision="f73322b3d8b36c5b704c0eb9bbba2b3cc8f1eb80"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER

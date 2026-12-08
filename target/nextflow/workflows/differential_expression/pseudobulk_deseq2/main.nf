@@ -3488,7 +3488,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/differential_expression/pseudobulk_deseq2",
     "viash_version" : "0.9.7",
-    "git_commit" : "9eb07a3e0667e8d43f3be6b1063562787760df98",
+    "git_commit" : "f73322b3d8b36c5b704c0eb9bbba2b3cc8f1eb80",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

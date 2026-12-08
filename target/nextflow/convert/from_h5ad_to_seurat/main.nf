@@ -3253,7 +3253,7 @@ meta = [
     {
       "type" : "docker",
       "id" : "docker",
-      "image" : "rocker/r2u:24.04",
+      "image" : "rocker/r2u:26.04",
       "target_tag" : "main_build",
       "namespace_separator" : "/",
       "setup" : [
@@ -3298,7 +3298,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/convert/from_h5ad_to_seurat",
     "viash_version" : "0.9.7",
-    "git_commit" : "9eb07a3e0667e8d43f3be6b1063562787760df98",
+    "git_commit" : "f73322b3d8b36c5b704c0eb9bbba2b3cc8f1eb80",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

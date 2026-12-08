@@ -454,9 +454,9 @@ RUN apt-get update && \
 
 LABEL org.opencontainers.image.authors="Xichen Wu"
 LABEL org.opencontainers.image.description="Companion container for running component genetic_demux freebayes"
-LABEL org.opencontainers.image.created="2026-12-04T11:41:03Z"
+LABEL org.opencontainers.image.created="2026-12-08T13:08:08Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="9eb07a3e0667e8d43f3be6b1063562787760df98"
+LABEL org.opencontainers.image.revision="f73322b3d8b36c5b704c0eb9bbba2b3cc8f1eb80"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER
