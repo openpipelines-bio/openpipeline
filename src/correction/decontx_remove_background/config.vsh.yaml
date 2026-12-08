@@ -178,7 +178,7 @@ test_resources:
 
 engines:
   - type: docker
-    image: rocker/r2u:24.04
+    image: rocker/r2u:26.04
     setup:
       - type: r
         cran: [ bit64 ]
