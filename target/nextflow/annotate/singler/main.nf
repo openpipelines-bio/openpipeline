@@ -3522,7 +3522,7 @@ meta = [
     {
       "type" : "docker",
       "id" : "docker",
-      "image" : "rocker/r2u:24.04",
+      "image" : "rocker/r2u:26.04",
       "target_tag" : "integration_build",
       "namespace_separator" : "/",
       "setup" : [
@@ -3611,7 +3611,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/annotate/singler",
     "viash_version" : "0.9.7",
-    "git_commit" : "7a14f3bf8224742b91ec6125d34df81bbccf5572",
+    "git_commit" : "9ec65bf10790148d71582082fae3363361a0de2f",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

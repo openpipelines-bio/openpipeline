@@ -3397,7 +3397,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/annotate/consensus_vote",
     "viash_version" : "0.9.7",
-    "git_commit" : "7a14f3bf8224742b91ec6125d34df81bbccf5572",
+    "git_commit" : "9ec65bf10790148d71582082fae3363361a0de2f",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

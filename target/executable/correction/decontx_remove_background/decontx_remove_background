@@ -443,7 +443,7 @@ function ViashDockerfile {
 
   if [[ "$engine_id" == "docker" ]]; then
     cat << 'VIASHDOCKER'
-FROM rocker/r2u:24.04
+FROM rocker/r2u:26.04
 ENTRYPOINT []
 RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")' && \
   Rscript -e 'options(warn = 2); if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")' && \
@@ -453,9 +453,9 @@ RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TR
   Rscript -e 'options(warn = 2); remotes::install_cran(c("bit64"), repos = "https://cran.rstudio.com")'
 
 LABEL org.opencontainers.image.description="Companion container for running component correction decontx_remove_background"
-LABEL org.opencontainers.image.created="2026-12-07T11:55:35Z"
+LABEL org.opencontainers.image.created="2026-12-08T13:36:06Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="7a14f3bf8224742b91ec6125d34df81bbccf5572"
+LABEL org.opencontainers.image.revision="9ec65bf10790148d71582082fae3363361a0de2f"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

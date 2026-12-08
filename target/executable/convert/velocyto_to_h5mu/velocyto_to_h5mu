@@ -460,9 +460,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Dries Schaumont, Robrecht Cannoodt, Angela Oliveira Pisco"
 LABEL org.opencontainers.image.description="Companion container for running component convert velocyto_to_h5mu"
-LABEL org.opencontainers.image.created="2026-12-07T11:55:34Z"
+LABEL org.opencontainers.image.created="2026-12-08T13:36:05Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="7a14f3bf8224742b91ec6125d34df81bbccf5572"
+LABEL org.opencontainers.image.revision="9ec65bf10790148d71582082fae3363361a0de2f"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
