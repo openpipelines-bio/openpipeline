@@ -8,20 +8,20 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'data-intuitive/reclaim-the-bytes@v2'
         - 'nf-core/setup-nextflow@v3.1.0'
-        - 'viash-io/viash-actions@v7.0.0'
+        - 'viash-io/viash-actions@v7.0.1'
     '.github/workflows/main-build.yml':
         - 'actions/checkout@v7.0.1'
         - 'data-intuitive/reclaim-the-bytes@v2'
         - 'docker/login-action@v4.8.0'
         - 'stefanzweifel/git-auto-commit-action@v7.2.1'
-        - 'viash-io/viash-actions@v7.0.0'
+        - 'viash-io/viash-actions@v7.0.1'
     '.github/workflows/release-build.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'data-intuitive/reclaim-the-bytes@v2'
         - 'docker/login-action@v4.8.0'
         - 'nf-core/setup-nextflow@v3.1.0'
-        - 'viash-io/viash-actions@v7.0.0'
+        - 'viash-io/viash-actions@v7.0.1'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/gh-actions-lock@verify/v0.5.1'
@@ -32,7 +32,7 @@ workflows:
         - 'data-intuitive/reclaim-the-bytes@v2'
         - 'docker/login-action@v4.8.0'
         - 'r-lib/actions@v2.14.0'
-        - 'viash-io/viash-actions@v7.0.0'
+        - 'viash-io/viash-actions@v7.0.1'
 dependencies:
     'actions/cache@v6':
         ref: 'v6'
@@ -101,9 +101,9 @@ dependencies:
         commit: 'sha1-9426d40962ed5378910ee2e21d5f8c6fcbf2dd96'
         owner_id: 67116787
         repo_id: 344672439
-    'viash-io/viash-actions@v7.0.0':
-        ref: 'v7.0.0'
-        commit: 'sha1-46ee1e71a63cdfa088196271904b1b7550e7a346'
+    'viash-io/viash-actions@v7.0.1':
+        ref: 'v7.0.1'
+        commit: 'sha1-0cfcea6143f866e39dfe1d85210803440527602c'
         owner_id: 81986038
         repo_id: 567427673
         uses:

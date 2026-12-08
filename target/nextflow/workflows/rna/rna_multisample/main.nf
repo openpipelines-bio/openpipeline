@@ -3626,7 +3626,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/rna/rna_multisample",
     "viash_version" : "0.9.7",
-    "git_commit" : "f73322b3d8b36c5b704c0eb9bbba2b3cc8f1eb80",
+    "git_commit" : "5f629ac8ee1a0d6b15836df09906062d0796cfd6",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

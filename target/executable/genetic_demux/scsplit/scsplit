@@ -458,9 +458,9 @@ RUN pip install --upgrade pip && \
 RUN git clone https://github.com/jon-xu/scSplit && cd scSplit && git apply /opt/scSplit.patch && cp scSplit /usr/local/bin && cd .. && rm -rf scSplit
 LABEL org.opencontainers.image.authors="Xichen Wu"
 LABEL org.opencontainers.image.description="Companion container for running component genetic_demux scsplit"
-LABEL org.opencontainers.image.created="2026-12-08T13:08:07Z"
+LABEL org.opencontainers.image.created="2026-12-08T13:34:17Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="f73322b3d8b36c5b704c0eb9bbba2b3cc8f1eb80"
+LABEL org.opencontainers.image.revision="5f629ac8ee1a0d6b15836df09906062d0796cfd6"
 LABEL org.opencontainers.image.version="main_build"
 
 VIASHDOCKER
