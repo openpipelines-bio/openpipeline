@@ -3370,7 +3370,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/multiomics/neighbors_leiden_umap",
     "viash_version" : "0.9.7",
-    "git_commit" : "9ec65bf10790148d71582082fae3363361a0de2f",
+    "git_commit" : "5e5c98b3037b00bb2133b0d1886b5e394ec3fb55",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
