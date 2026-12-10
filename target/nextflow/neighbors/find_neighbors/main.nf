@@ -3445,7 +3445,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/neighbors/find_neighbors",
     "viash_version" : "0.9.7",
-    "git_commit" : "5e5c98b3037b00bb2133b0d1886b5e394ec3fb55",
+    "git_commit" : "041f3c55e8431e21931582eaaf30134186f71c05",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

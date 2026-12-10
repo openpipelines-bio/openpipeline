@@ -454,9 +454,9 @@ RUN apt-get update && \
 
 LABEL org.opencontainers.image.authors="Toni Verbeiren"
 LABEL org.opencontainers.image.description="Companion container for running component demux bcl2fastq"
-LABEL org.opencontainers.image.created="2026-12-09T15:17:16Z"
+LABEL org.opencontainers.image.created="2026-12-10T17:08:02Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="5e5c98b3037b00bb2133b0d1886b5e394ec3fb55"
+LABEL org.opencontainers.image.revision="041f3c55e8431e21931582eaaf30134186f71c05"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
