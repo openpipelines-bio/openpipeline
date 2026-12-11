@@ -13,7 +13,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'data-intuitive/reclaim-the-bytes@v2'
         - 'docker/login-action@v4.8.0'
-        - 'stefanzweifel/git-auto-commit-action@v7.2.1'
+        - 'stefanzweifel/git-auto-commit-action@v7.3.0'
         - 'viash-io/viash-actions@v7.0.1'
     '.github/workflows/release-build.yml':
         - 'actions/cache@v6.1.0'
@@ -91,9 +91,9 @@ dependencies:
         commit: 'sha1-f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05'
         owner_id: 22618716
         repo_id: 214215524
-    'stefanzweifel/git-auto-commit-action@v7.2.1':
-        ref: 'v7.2.1'
-        commit: 'sha1-d0b01107b5db882071f96de5dd4b54961ea93f4c'
+    'stefanzweifel/git-auto-commit-action@v7.3.0':
+        ref: 'v7.3.0'
+        commit: 'sha1-4dc6a2eaa28d93d9006234eba20f1ae71db6dced'
         owner_id: 1080923
         repo_id: 191163758
     'tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96':
