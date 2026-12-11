@@ -6437,7 +6437,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/mapping/multi_star",
     "viash_version" : "0.9.7",
-    "git_commit" : "041f3c55e8431e21931582eaaf30134186f71c05",
+    "git_commit" : "0fdb87aa7d577d86d81c8f574920ada264f219cb",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

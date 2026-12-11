@@ -454,9 +454,9 @@ RUN pip install --upgrade pip && \
   python -c 'exec("try:\n  import zarr; from importlib.metadata import version\nexcept ModuleNotFoundError:\n  exit(0)\nelse:  assert int(version(\"zarr\").partition(\".\")[0]) > 2")'
 
 LABEL org.opencontainers.image.description="Companion container for running component trajectory_inference paga_scanpy"
-LABEL org.opencontainers.image.created="2026-12-10T17:08:03Z"
+LABEL org.opencontainers.image.created="2026-12-11T18:32:17Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="041f3c55e8431e21931582eaaf30134186f71c05"
+LABEL org.opencontainers.image.revision="0fdb87aa7d577d86d81c8f574920ada264f219cb"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
