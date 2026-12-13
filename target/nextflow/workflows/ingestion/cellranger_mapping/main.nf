@@ -3434,7 +3434,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/workflows/ingestion/cellranger_mapping",
     "viash_version" : "0.9.7",
-    "git_commit" : "0048e579bd14ce7040c9623f0dd430cb814839df",
+    "git_commit" : "1caf85aa3e4bcfefc472720121ba05f229d2383e",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
