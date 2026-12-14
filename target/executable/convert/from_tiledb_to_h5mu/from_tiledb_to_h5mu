@@ -457,9 +457,9 @@ RUN pip install --no-cache-dir tiledbsoma==2.2.0 && \
 patch -p1 -d "$(python -c 'import site; print(site.getsitepackages()[0])')" < /opt/tiledbsoma.patch
 LABEL org.opencontainers.image.authors="Dries Schaumont"
 LABEL org.opencontainers.image.description="Companion container for running component convert from_tiledb_to_h5mu"
-LABEL org.opencontainers.image.created="2026-12-13T16:27:41Z"
+LABEL org.opencontainers.image.created="2026-12-14T17:53:35Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="1caf85aa3e4bcfefc472720121ba05f229d2383e"
+LABEL org.opencontainers.image.revision="884b64f824d71e219e1904c1987135870566dbda"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

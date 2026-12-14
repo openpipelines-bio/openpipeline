@@ -3262,7 +3262,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/qc/fastqc",
     "viash_version" : "0.9.7",
-    "git_commit" : "1caf85aa3e4bcfefc472720121ba05f229d2383e",
+    "git_commit" : "884b64f824d71e219e1904c1987135870566dbda",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
