@@ -454,9 +454,9 @@ RUN pip install --upgrade pip && \
   python -c 'exec("try:\n  import zarr; from importlib.metadata import version\nexcept ModuleNotFoundError:\n  exit(0)\nelse:  assert int(version(\"zarr\").partition(\".\")[0]) > 2")'
 
 LABEL org.opencontainers.image.description="Companion container for running component transform move_layer"
-LABEL org.opencontainers.image.created="2026-12-15T22:00:09Z"
+LABEL org.opencontainers.image.created="2026-12-16T13:40:52Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="22789a970cb02c45481f075ee38446c6f8d4de06"
+LABEL org.opencontainers.image.revision="6d7b263c2276531630d136161781a7d27b59896c"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
