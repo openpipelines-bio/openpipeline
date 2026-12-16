@@ -3642,7 +3642,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/integrate/totalvi",
     "viash_version" : "0.9.7",
-    "git_commit" : "5f629ac8ee1a0d6b15836df09906062d0796cfd6",
+    "git_commit" : "09ccb4ea3158a35b1f8fdf16f29348b24b6cede1",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
