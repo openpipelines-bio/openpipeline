@@ -27,8 +27,10 @@ from compress_h5mu import write_h5ad_to_h5mu_with_compression
 
 logger = setup_logger()
 
+logger.info("Component '%s' started.", meta["name"])
 logger.info("Reading %s, modality %s", par["input"], par["modality"])
 data = mu.read_h5ad(par["input"], mod=par["modality"])
+logger.info("Read modality '%s': %s", par["modality"], data)
 
 logger.info("Computing UMAP for modality '%s'", par["modality"])
 
@@ -52,8 +54,23 @@ temp_obsp = {
 pca_key = temp_uns[neigh_key]["params"]["use_rep"]
 temp_obsm = {pca_key: data.obsm[pca_key]}
 
+logger.info(
+    "Using neighbors from .uns['%s'] (connectivities: .obsp['%s'], "
+    "distances: .obsp['%s'], representation: .obsm['%s']).",
+    neigh_key,
+    conn_key,
+    dist_key,
+    pca_key,
+)
 temp_adata = ad.AnnData(obsm=temp_obsm, obsp=temp_obsp, uns=temp_uns, shape=data.shape)
 
+logger.info(
+    "UMAP parameters: %s components, min_dist: %s, spread: %s, init_pos: '%s'.",
+    par["num_components"],
+    par["min_dist"],
+    par["spread"],
+    par["init_pos"],
+)
 sc.tl.umap(
     temp_adata,
     min_dist=par["min_dist"],
@@ -67,6 +84,9 @@ sc.tl.umap(
     neighbors_key=neigh_key,
 )
 
+logger.info("Done computing UMAP.")
+
+logger.info("Storing UMAP embedding in .obsm['%s'].", par["obsm_output"])
 data.obsm[par["obsm_output"]] = temp_adata.obsm["X_umap"]
 
 logger.info("Writing to %s, compression %s", par["output"], par["output_compression"])

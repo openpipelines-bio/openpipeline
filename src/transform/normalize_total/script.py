@@ -19,8 +19,10 @@ from compress_h5mu import write_h5ad_to_h5mu_with_compression
 
 logger = setup_logger()
 
+logger.info("Component '%s' started.", meta["name"])
 logger.info("Reading modality %s from %s", par["modality"], par["input"])
 dat = mu.read_h5ad(par["input"], mod=par["modality"])
+logger.info("Read modality '%s': %s", par["modality"], dat)
 assert dat.var_names.is_unique, "The var_names of the input modality must be be unique."
 
 logger.info(par)
@@ -28,13 +30,25 @@ logger.info(par)
 logger.info("Performing total normalization.")
 if par["input_layer"] and par["input_layer"] not in dat.layers.keys():
     raise ValueError(f"Input layer {par['input_layer']} not found in {par['modality']}")
+logger.info(
+    "Using layer '%s' and target sum '%s'.",
+    par["input_layer"] if par["input_layer"] else "X",
+    par["target_sum"],
+)
 output_data = sc.pp.normalize_total(
     dat,
     layer=par["input_layer"],
     target_sum=par["target_sum"],
     copy=True if par["output_layer"] else False,
 )
+logger.info("Done performing total normalization.")
 
+logger.info(
+    "Storing normalized data in layer '%s'.",
+    par["output_layer"]
+    if par["output_layer"]
+    else (par["input_layer"] if par["input_layer"] else "X"),
+)
 if output_data:
     result = (
         output_data.X
@@ -51,3 +65,4 @@ logger.info(
 write_h5ad_to_h5mu_with_compression(
     par["output"], par["input"], par["modality"], dat, par["output_compression"]
 )
+logger.info("Finished")

@@ -28,17 +28,39 @@ def main():
         par["modality"],
     )
 
+    logger.info("Component '%s' started.", meta["name"])
     logger.info("Reading input file %s, modality %s.", input_file, mod_name)
     mod = read_h5ad(input_file, mod=mod_name)
+    logger.info(
+        "Found layers in modality '%s': '%s'.",
+        mod_name,
+        "', '".join(map(str, mod.layers)),
+    )
+    logger.info("Requested to delete layers: '%s'.", "', '".join(par["layer"]))
     for layer in par["layer"]:
         if layer not in mod.layers:
             if par["missing_ok"]:
+                logger.info(
+                    "Layer '%s' is not present in modality '%s', skipping "
+                    "because 'missing_ok' is set.",
+                    layer,
+                    mod_name,
+                )
                 continue
             raise ValueError(f"Layer '{layer}' is not present in modality {mod_name}.")
         logger.info("Deleting layer %s from modality %s.", layer, mod_name)
         del mod.layers[layer]
 
-    logger.info("Writing output to %s.", par["output"])
+    logger.info(
+        "Remaining layers in modality '%s': '%s'.",
+        mod_name,
+        "', '".join(map(str, mod.layers)),
+    )
+    logger.info(
+        "Writing output to %s with compression %s.",
+        par["output"],
+        par["output_compression"],
+    )
 
     write_h5ad_to_h5mu_with_compression(
         output_file, input_file, mod_name, mod, par["output_compression"]

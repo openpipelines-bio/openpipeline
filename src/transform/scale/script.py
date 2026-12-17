@@ -22,17 +22,30 @@ logger = setup_logger()
 
 
 def main():
+    logger.info("Component '%s' started.", meta["name"])
     logger.info(
         "Reading modality %s from .h5mu file: %s", par["modality"], par["input"]
     )
     data = read_h5ad(par["input"], mod=par["modality"])
+    logger.info("Read modality '%s': %s", par["modality"], data)
     logger.info("Scaling modality %s.", par["modality"])
+    logger.info(
+        "Using layer '%s' (zero_center: %s, max_value: %s).",
+        par["input_layer"] if par["input_layer"] else "X",
+        par["zero_center"],
+        par["max_value"],
+    )
     scanpy_output = scanpy.pp.scale(
         data,
         layer=par["input_layer"],
         zero_center=par["zero_center"],
         max_value=par["max_value"],
         copy=True,
+    )
+    logger.info("Done scaling.")
+    logger.info(
+        "Storing scaled data in layer '%s'.",
+        par["output_layer"] if par["output_layer"] else "X",
     )
     output_layer_setter = (
         partial(setattr, data, "X")

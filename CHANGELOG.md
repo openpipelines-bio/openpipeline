@@ -1,5 +1,13 @@
 # openpipelines x.x.x
 
+## MINOR CHANGES
+
+* Add more runtime logging to the components used by the `workflows/multiomics/process_samples` workflow (PR #xxxx):
+  `dataflow/concatenate_h5mu`, `dataflow/merge`, `dimred/pca`, `dimred/umap`, `feature_annotation/highly_variable_features_scanpy`,
+  `filter/delimit_fraction`, `filter/do_filter`, `filter/filter_with_counts`, `filter/filter_with_scrublet`, `filter/intersect_obs`,
+  `metadata/move_obsm_to_obs`, `neighbors/find_neighbors`, `transform/clr`, `transform/delete_layer`, `transform/log1p`,
+  `transform/normalize_total` and `transform/scale`.
+
 ## INTERNAL CHANGES
 
 * Bump `viash-actions` to `v7` (PR #1330).
