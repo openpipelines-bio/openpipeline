@@ -3355,7 +3355,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/reference/make_reference",
     "viash_version" : "0.9.7",
-    "git_commit" : "6d7b263c2276531630d136161781a7d27b59896c",
+    "git_commit" : "d29c5f8813d14bfc5c3ead0af95cb9a4e840b5a5",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
