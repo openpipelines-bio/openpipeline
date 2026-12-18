@@ -3316,7 +3316,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/convert/from_h5mu_to_h5ad",
     "viash_version" : "0.9.7",
-    "git_commit" : "09ccb4ea3158a35b1f8fdf16f29348b24b6cede1",
+    "git_commit" : "79f48394d4320c18823d745635cc3c53109a93d3",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
