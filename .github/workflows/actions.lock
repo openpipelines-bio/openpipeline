@@ -31,7 +31,7 @@ workflows:
         - 'actions/setup-python@v7.1.0'
         - 'data-intuitive/reclaim-the-bytes@v2'
         - 'docker/login-action@v4.8.0'
-        - 'r-lib/actions@v2.14.0'
+        - 'r-lib/actions@v2.14.1'
         - 'viash-io/viash-actions@v7.0.1'
 dependencies:
     'actions/cache@v6':
@@ -86,9 +86,9 @@ dependencies:
         repo_id: 503072158
         uses:
             - 'actions/setup-java@1d018f9b8b9b505bb578a83b230fabcce01af93b'
-    'r-lib/actions@v2.14.0':
-        ref: 'v2.14.0'
-        commit: 'sha1-f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05'
+    'r-lib/actions@v2.14.1':
+        ref: 'v2.14.1'
+        commit: 'sha1-1e03434f9fdf4224c0fdecbfa86c12cc9505979a'
         owner_id: 22618716
         repo_id: 214215524
     'stefanzweifel/git-auto-commit-action@v7.3.1':
