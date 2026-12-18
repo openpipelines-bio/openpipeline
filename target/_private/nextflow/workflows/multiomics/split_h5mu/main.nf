@@ -3312,7 +3312,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/_private/nextflow/workflows/multiomics/split_h5mu",
     "viash_version" : "0.9.7",
-    "git_commit" : "d29c5f8813d14bfc5c3ead0af95cb9a4e840b5a5",
+    "git_commit" : "745336b1bece97c8ad3c3b1a8f16e4ca3e5f17b2",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
