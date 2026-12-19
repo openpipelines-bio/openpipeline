@@ -40,8 +40,10 @@ from compress_h5mu import write_h5ad_to_h5mu_with_compression
 
 logger = setup_logger()
 
+logger.info("Component '%s' started.", meta["name"])
 logger.info("Reading %s, modality %s", par["input"], par["modality"])
 data = mu.read_h5ad(par["input"], mod=par["modality"])
+logger.info("Read modality '%s': %s", par["modality"], data)
 
 logger.info("Using layer '%s'.", "X" if not par["layer"] else par["layer"])
 input_layer = data.X if not par["layer"] else data.layers[par["layer"]]
@@ -63,6 +65,16 @@ initializer_args = {
     )
     if par[arg] is not None
 }
+logger.info(
+    "\tScrublet arguments: %s, min_counts=%s, min_cells=%s, "
+    "min_gene_variability_pctl=%s, n_prin_comps=%s, distance_metric=%s",
+    ", ".join(f"{arg}={value}" for arg, value in initializer_args.items()),
+    par["min_counts"],
+    par["min_cells"],
+    par["min_gene_variablity_percent"],
+    par["num_pca_components"],
+    par["distance_metric"],
+)
 scrub = scr.Scrublet(input_layer, **initializer_args)
 
 doublet_scores, predicted_doublets = scrub.scrub_doublets(
@@ -73,6 +85,7 @@ doublet_scores, predicted_doublets = scrub.scrub_doublets(
     distance_metric=par["distance_metric"],
     use_approx_neighbors=False,
 )
+logger.info("Done running scrublet.")
 if par["scrublet_score_threshold"] is not None:
     logger.info(
         "\tApplying manual doublet score threshold of %s",
@@ -99,15 +112,25 @@ except TypeError:
     )
     keep_cells = np.nan
     doublet_scores = np.nan
+else:
+    logger.info(
+        "Scrublet predicted %d out of %d cells to be doublets, "
+        "using a doublet score threshold of %s.",
+        predicted_doublets.sum(),
+        data.n_obs,
+        scrub.threshold_,
+    )
 
 
 logger.info("\tStoring output into .obs")
 if par["obs_name_doublet_score"] is not None:
+    logger.info("Storing doublet scores in .obs['%s'].", par["obs_name_doublet_score"])
     data.obs[par["obs_name_doublet_score"]] = doublet_scores
     data.obs[par["obs_name_doublet_score"]] = data.obs[
         par["obs_name_doublet_score"]
     ].astype("float64")
 if par["obs_name_filter"] is not None:
+    logger.info("Storing cell filter in .obs['%s'].", par["obs_name_filter"])
     data.obs[par["obs_name_filter"]] = keep_cells
     data.obs[par["obs_name_filter"]] = data.obs[par["obs_name_filter"]].astype(
         pd.BooleanDtype()
@@ -117,7 +140,11 @@ if par["do_subset"]:
     if pd.api.types.is_scalar(keep_cells) and pd.isna(keep_cells):
         logger.warning("Not subsetting beacuse doublets were not predicted")
     else:
+        logger.info("Removing predicted doublets from the data.")
         data = data[keep_cells, :]
+        logger.info("Filtered data: %s", data)
+else:
+    logger.info("Not subsetting the data because 'do_subset' is not set.")
 
 logger.info(
     "Writing h5mu to %s, with compression %s", par["output"], par["output_compression"]
@@ -125,3 +152,4 @@ logger.info(
 write_h5ad_to_h5mu_with_compression(
     par["output"], par["input"], par["modality"], data, par["output_compression"]
 )
+logger.info("Finished")

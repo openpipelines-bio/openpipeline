@@ -28,6 +28,7 @@ from compress_h5mu import write_h5ad_to_h5mu_with_compression
 
 logger = setup_logger()
 
+logger.info("Component '%s' started.", meta["name"])
 logger.info("Reading input data from %s, modality %s", par["input"], par["modality"])
 modality_data = mu.read_h5ad(par["input"], mod=par["modality"])
 
@@ -111,13 +112,25 @@ for filter_name_or_value, base, comparator, message in filters:
         )
         logger.info(message, num_removed, filter)
 
+logger.info(
+    "Keeping %d out of %d cells and %d out of %d genes.",
+    keep_cells.sum(),
+    modality_data.n_obs,
+    keep_genes.sum(),
+    modality_data.n_vars,
+)
 if par["obs_name_filter"] is not None:
+    logger.info("Storing cell filter in .obs['%s'].", par["obs_name_filter"])
     modality_data.obs[par["obs_name_filter"]] = keep_cells
 if par["var_name_filter"] is not None:
+    logger.info("Storing gene filter in .var['%s'].", par["var_name_filter"])
     modality_data.var[par["var_name_filter"]] = keep_genes
 
 if par["do_subset"]:
+    logger.info("Subsetting the data.")
     modality_data = modality_data[keep_cells, keep_genes]
+else:
+    logger.info("Not subsetting the data because 'do_subset' is not set.")
 
 logger.info("\tFiltered data: %s", modality_data)
 logger.info(

@@ -23,6 +23,7 @@ from compress_h5mu import write_h5ad_to_h5mu_with_compression
 
 logger = setup_logger()
 
+logger.info("Component '%s' started.", meta["name"])
 logger.info("Reading modality %s from %s", par["modality"], par["input"])
 data = mu.read_h5ad(par["input"], mod=par["modality"])
 
@@ -41,6 +42,7 @@ def apply_filter_to_mask(mask, base, filter, comparator):
     return num_removed, mask
 
 
+logger.info("Using fractions from column .obs['%s'].", par["obs_fraction_column"])
 try:
     fraction = data.obs[par["obs_fraction_column"]]
 except KeyError:
@@ -53,6 +55,7 @@ if fraction.max() > 1:
     raise ValueError(f"Column '{par['obs_fraction_column']}' contains values > 1.")
 if fraction.min() < 0:
     raise ValueError(f"Column '{par['obs_fraction_column']}' contains values < 0.")
+logger.info("Fraction statistics:\n%s", fraction.describe())
 
 
 # Filter cells
@@ -61,13 +64,13 @@ filters = (
         "min_fraction",
         fraction,
         ge,
-        "\tRemoving %s cells with <%s percentage mitochondrial reads.",
+        "\tRemoving %s cells with a fraction <%s in column '%s'.",
     ),
     (
         "max_fraction",
         fraction,
         le,
-        "\tRemoving %s cells with >%s percentage mitochondrial reads.",
+        "\tRemoving %s cells with a fraction >%s in column '%s'.",
     ),
 )
 
@@ -81,12 +84,22 @@ for filter_name_or_value, base, comparator, message in filters:
         num_removed, keep_cells = apply_filter_to_mask(
             keep_cells, base, filter, comparator
         )
-        logger.info(message, num_removed, filter)
+        logger.info(message, num_removed, filter, par["obs_fraction_column"])
 
+logger.info(
+    "Keeping %d out of %d cells. Storing the result in .obs['%s'].",
+    keep_cells.sum(),
+    data.n_obs,
+    par["obs_name_filter"],
+)
 data.obs[par["obs_name_filter"]] = keep_cells
 
 logger.info("\tFiltered data: %s", data)
-logger.info("Writing output data to %s", par["output"])
+logger.info(
+    "Writing output data to %s with compression %s",
+    par["output"],
+    par["output_compression"],
+)
 write_h5ad_to_h5mu_with_compression(
     par["output"], par["input"], par["modality"], data, par["output_compression"]
 )

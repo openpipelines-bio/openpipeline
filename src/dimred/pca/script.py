@@ -28,8 +28,10 @@ from compress_h5mu import write_h5ad_to_h5mu_with_compression
 
 logger = setup_logger()
 
+logger.info("Component '%s' started.", meta["name"])
 logger.info("Reading %s, modality %s", par["input"], par["modality"])
 data = mu.read_h5ad(par["input"], mod=par["modality"])
+logger.info("Read modality '%s': %s", par["modality"], data)
 
 logger.info("Computing PCA components for modality '%s'", par["modality"])
 if par["layer"] and par["layer"] not in data.layers:
@@ -47,7 +49,9 @@ if chunked:
             f"The requested chunk size ({chunk_size}) must not be smaller "
             f"than the number of components ({par['num_components']})"
         )
+    logger.info("Using incremental PCA with chunks of %d observations.", chunk_size)
 
+logger.info("Using layer '%s' as input.", par["layer"] if par["layer"] else "X")
 layer = data.X if not par["layer"] else data.layers[par["layer"]]
 adata_input_layer = AnnData(layer, var=pd.DataFrame([], index=data.var.index))
 
@@ -60,8 +64,21 @@ if par["var_input"]:
             f"but the column is not available for modality {par['modality']}"
         )
     mask_var = data.var[par["var_input"]]
+    logger.info(
+        "Using %s out of %s variables selected by .var column '%s'.",
+        mask_var.sum(),
+        data.n_vars,
+        par["var_input"],
+    )
+else:
+    logger.info("Using all %d variables.", data.n_vars)
 
 # run pca
+logger.info(
+    "Number of components: %s, seed: %s.",
+    par["num_components"],
+    par["seed"],
+)
 sc.tl.pca(
     adata_input_layer,
     n_comps=par["num_components"],
@@ -72,6 +89,7 @@ sc.tl.pca(
     chunk_size=chunk_size,
     random_state=par["seed"],
 )
+logger.info("Done computing PCA.")
 
 # store output in specific objects
 
@@ -87,8 +105,18 @@ for parameter_name, field in check_exist_dict.items():
                 f"Requested to create field {par[parameter_name]} in .{field} "
                 f"for modality {par['modality']}, but field already exists."
             )
+        logger.info(
+            "Overwriting existing field '%s' in .%s.", par[parameter_name], field
+        )
         del getattr(data, field)[par[parameter_name]]
 
+logger.info(
+    "Storing embedding in .obsm['%s'], loadings in .varm['%s'] "
+    "and variance in .uns['%s'].",
+    par["obsm_output"],
+    par["varm_output"],
+    par["uns_output"],
+)
 data.obsm[par["obsm_output"]] = adata_input_layer.obsm["X_pca"]
 data.varm[par["varm_output"]] = adata_input_layer.varm["PCs"]
 data.uns[par["uns_output"]] = {

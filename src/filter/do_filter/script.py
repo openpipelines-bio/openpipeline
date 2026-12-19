@@ -28,8 +28,10 @@ from compress_h5mu import write_h5ad_to_h5mu_with_compression
 
 logger = setup_logger()
 
+logger.info("Component '%s' started.", meta["name"])
 logger.info("Reading %s, modality: %s", par["input"], par["modality"])
 adata = mu.read_h5ad(par["input"], mod=par["modality"])
+logger.info("Unfiltered data: %s", adata)
 
 obs_filt = np.repeat(True, adata.n_obs)
 var_filt = np.repeat(True, adata.n_vars)
@@ -44,6 +46,12 @@ for obs_name in par["obs_filter"]:
     if obs_name not in adata.obs:
         raise ValueError(f".mod[{par['modality']}].obs[{obs_name}] does not exist.")
     if obs_name in adata.obs:
+        logger.info(
+            "Column .obs['%s'] marks %d out of %d observations to be removed.",
+            obs_name,
+            adata.obs[obs_name].eq(False).sum(),
+            adata.n_obs,
+        )
         obs_filt &= adata.obs[obs_name]
 
 for var_name in par["var_filter"]:
@@ -53,11 +61,29 @@ for var_name in par["var_filter"]:
     if var_name not in adata.var:
         raise ValueError(f".mod[{par['modality']}].var[{var_name}] does not exist.")
     if var_name in adata.var:
+        logger.info(
+            "Column .var['%s'] marks %d out of %d variables to be removed.",
+            var_name,
+            adata.var[var_name].eq(False).sum(),
+            adata.n_vars,
+        )
         var_filt &= adata.var[var_name]
 
+logger.info(
+    "Removing %d out of %d observations and %d out of %d variables in total.",
+    adata.n_obs - obs_filt.sum(),
+    adata.n_obs,
+    adata.n_vars - var_filt.sum(),
+    adata.n_vars,
+)
 adata_filtered = adata[obs_filt, var_filt]
+logger.info("Filtered data: %s", adata_filtered)
 
-logger.info("Writing h5mu to file %s.", par["output"])
+logger.info(
+    "Writing h5mu to file %s with compression %s.",
+    par["output"],
+    par["output_compression"],
+)
 write_h5ad_to_h5mu_with_compression(
     par["output"],
     par["input"],
@@ -65,3 +91,4 @@ write_h5ad_to_h5mu_with_compression(
     adata_filtered,
     par["output_compression"],
 )
+logger.info("Finished")

@@ -207,6 +207,14 @@ def split_conflicts_modalities(
             getattr(output, f"{matrix_name}m")[multidim_name] = new_data
 
         # Write the conflicts to the output
+        if conflicts:
+            logger.info(
+                "Found columns with conflicting values across samples in .%s; "
+                "moving them to .%sm: %s",
+                matrix_name,
+                matrix_name,
+                ", ".join(sorted(conflicts)),
+            )
         for conflict_name, conflict_data in conflicts.items():
             getattr(output, f"{matrix_name}m")[conflict_name] = conflict_data
 
@@ -236,11 +244,25 @@ def concatenate_modality(
     for input_id, input_file in zip(input_ids, input_files):
         if mod is not None:
             try:
+                logger.info(
+                    "Reading modality '%s' for sample '%s' from '%s'.",
+                    mod,
+                    input_id,
+                    input_file,
+                )
                 data = mu.read_h5ad(input_file, mod=mod)
+                logger.info(
+                    "Read %d observations and %d variables.", data.n_obs, data.n_vars
+                )
 
                 # Remove obsp keys that are not in par["obsp_keys"]
                 obsp_keys_to_keep = par.get("obsp_keys") or []
                 obsp_keys_to_remove = set(data.obsp.keys()) - set(obsp_keys_to_keep)
+                if obsp_keys_to_remove:
+                    logger.info(
+                        "Removing .obsp keys: %s",
+                        ", ".join(sorted(map(str, obsp_keys_to_remove))),
+                    )
                 for key in obsp_keys_to_remove:
                     try:
                         del data.obsp[key]
@@ -255,7 +277,9 @@ def concatenate_modality(
                     not in str(e)
                 ):
                     raise e
-                pass
+                logger.info(
+                    "Modality '%s' not found for sample '%s', skipping.", mod, input_id
+                )
         else:  # When mod=None, process the 'global' h5mu state
             with H5File(input_file, "r") as input_h5:
                 if "uns" in input_h5.keys():
@@ -266,6 +290,12 @@ def concatenate_modality(
     if not mod_data:
         return anndata.AnnData()
 
+    logger.info(
+        "Concatenating %s from %d samples (merge strategy: '%s').",
+        f"modality '{mod}'" if mod is not None else "global .uns data",
+        len(mod_data),
+        other_axis_mode,
+    )
     concatenated_data = anndata.concat(
         mod_data.values(),
         join="outer",
@@ -282,6 +312,13 @@ def concatenate_modality(
     if uns_merge_mode == "make_unique":
         concatenated_data = make_uns_keys_unique(mod_data, concatenated_data)
 
+    if mod is not None:
+        logger.info(
+            "Concatenated modality '%s' has %d observations and %d variables.",
+            mod,
+            concatenated_data.n_obs,
+            concatenated_data.n_vars,
+        )
     return concatenated_data
 
 
@@ -412,6 +449,7 @@ def concatenate_modalities(
     Join the modalities together into a single multimodal sample.
     """
     logger.info("Concatenating samples.")
+    logger.info("Modalities to concatenate: %s.", ", ".join(sorted(modalities)))
     output_file, input_files = (
         Path(output_file),
         [Path(input_file) for input_file in input_files],
@@ -421,6 +459,7 @@ def concatenate_modalities(
     sample_obs_names = [
         get_modality_obs_names(input_file, modalities) for input_file in input_files
     ]
+    logger.info("Checking that observations are unique across samples.")
     if not pd.Index([]).append(sample_obs_names).is_unique:
         raise ValueError("Observations are not unique across samples.")
 
@@ -446,6 +485,10 @@ def concatenate_modalities(
         )
         if mod_name is None:
             if new_mod.uns:
+                logger.info(
+                    "Writing global .uns to '%s'.",
+                    output_file_uncompressed,
+                )
                 with H5File(output_file_uncompressed, "r+") as open_h5mu_file:
                     anndata.io.write_elem(open_h5mu_file, "uns", dict(new_mod.uns))
             continue
@@ -457,18 +500,24 @@ def concatenate_modalities(
         )
         mu.write_h5ad(output_file_uncompressed, data=new_mod, mod=mod_name)
 
+    logger.info("Writing global .obs and .var annotations.")
     write_global_annotations(output_file_uncompressed, modalities, input_files)
 
     if compression:
+        logger.info(
+            "Writing output to '%s' with compression '%s'.", output_file, compression
+        )
         compress_h5mu(output_file_uncompressed, output_file, compression=compression)
         output_file_uncompressed.unlink()
     else:
+        logger.info("Moving output to '%s' without compression.", output_file)
         shutil.move(output_file_uncompressed, output_file)
 
     logger.info("Concatenation successful.")
 
 
 def main() -> None:
+    logger.info("Component '%s' started.", meta["name"])
     # Get a list of all possible modalities
     mods = set()
     for path in par["input"]:
@@ -477,6 +526,7 @@ def main() -> None:
                 mods = mods | set(f_root["mod"].keys())
         except OSError:
             raise OSError(f"Failed to load {path}. Is it a valid h5 file?")
+    logger.info("Found modalities in input files: %s.", ", ".join(sorted(mods)))
 
     input_ids = None
     if par["input_id"]:
@@ -495,6 +545,7 @@ def main() -> None:
         raise ValueError("--mode 'move' requires --input_ids.")
 
     n_processes = meta["cpus"] if meta["cpus"] else 1
+    logger.info("Using %d processes.", n_processes)
 
     if par["modality"]:
         par["modality"] = set(par["modality"])
@@ -504,6 +555,9 @@ def main() -> None:
                 f"One of the modalities provided ({input_mods_joined}) is not available in the input data {mods_joined}"
             )
         mods = par["modality"]
+        logger.info(
+            "Only concatenating selected modalities: %s.", ", ".join(sorted(mods))
+        )
 
     concatenate_modalities(
         n_processes,
@@ -515,6 +569,7 @@ def main() -> None:
         par["output_compression"],
         input_ids=input_ids,
     )
+    logger.info("Finished")
 
 
 if __name__ == "__main__":
