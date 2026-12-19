@@ -3611,7 +3611,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/annotate/singler",
     "viash_version" : "0.9.7",
-    "git_commit" : "745336b1bece97c8ad3c3b1a8f16e4ca3e5f17b2",
+    "git_commit" : "046a046af6b67067246c5f6d407e566be03e6d7c",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
