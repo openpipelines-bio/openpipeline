@@ -468,9 +468,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Matthias Beyens, Robrecht Cannoodt"
 LABEL org.opencontainers.image.description="Companion container for running component annotate popv"
-LABEL org.opencontainers.image.created="2026-12-20T08:36:28Z"
+LABEL org.opencontainers.image.created="2026-12-21T09:26:50Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="23f9dae4f97fe8cd23404c138b465773f0c9a9de"
+LABEL org.opencontainers.image.revision="f15d831319c040f9dbf9c034d63cbb161cc6aefd"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
