@@ -453,9 +453,9 @@ RUN DEBIAN_FRONTEND=noninteractive apt update \
 
 LABEL org.opencontainers.image.authors="Vladimir Shitov"
 LABEL org.opencontainers.image.description="Companion container for running component mapping cellranger_atac_count"
-LABEL org.opencontainers.image.created="2026-12-23T09:00:18Z"
+LABEL org.opencontainers.image.created="2026-12-24T09:10:02Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="08b82d0d2dcc143ad873897aaf1619f1b2472837"
+LABEL org.opencontainers.image.revision="0bfcf2f2640fa9cd407846c0d07dbf4e47c62b9a"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

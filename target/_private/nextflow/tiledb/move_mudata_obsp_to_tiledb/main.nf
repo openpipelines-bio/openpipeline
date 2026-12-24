@@ -3383,7 +3383,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/_private/nextflow/tiledb/move_mudata_obsp_to_tiledb",
     "viash_version" : "0.9.7",
-    "git_commit" : "08b82d0d2dcc143ad873897aaf1619f1b2472837",
+    "git_commit" : "0bfcf2f2640fa9cd407846c0d07dbf4e47c62b9a",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
