@@ -455,9 +455,9 @@ apt upgrade -y && apt install -y procps pigz && rm -rf /var/lib/apt/lists/*
 RUN cellranger telemetry disable
 LABEL org.opencontainers.image.authors="Angela Oliveira Pisco, Robrecht Cannoodt"
 LABEL org.opencontainers.image.description="Companion container for running component reference build_cellranger_reference"
-LABEL org.opencontainers.image.created="2026-12-24T09:09:54Z"
+LABEL org.opencontainers.image.created="2026-12-25T09:21:37Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="0bfcf2f2640fa9cd407846c0d07dbf4e47c62b9a"
+LABEL org.opencontainers.image.revision="912009f86b33b2af7d382b1fdcd831d217172334"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
