@@ -459,9 +459,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Luke Zappia, Jakub Majercik"
 LABEL org.opencontainers.image.description="Companion container for running component metadata copy_modality_slots"
-LABEL org.opencontainers.image.created="2026-12-25T09:21:42Z"
+LABEL org.opencontainers.image.created="2026-12-26T08:55:52Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="912009f86b33b2af7d382b1fdcd831d217172334"
+LABEL org.opencontainers.image.revision="94a8c7e72773d213d67a5a2e75b80c21084b8346"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER

@@ -3366,7 +3366,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/velocity/velocyto",
     "viash_version" : "0.9.7",
-    "git_commit" : "912009f86b33b2af7d382b1fdcd831d217172334",
+    "git_commit" : "94a8c7e72773d213d67a5a2e75b80c21084b8346",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
