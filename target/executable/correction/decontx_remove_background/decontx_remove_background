@@ -453,9 +453,9 @@ RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TR
   Rscript -e 'options(warn = 2); remotes::install_cran(c("bit64"), repos = "https://cran.rstudio.com")'
 
 LABEL org.opencontainers.image.description="Companion container for running component correction decontx_remove_background"
-LABEL org.opencontainers.image.created="2026-12-26T08:55:50Z"
+LABEL org.opencontainers.image.created="2026-12-27T09:13:59Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="94a8c7e72773d213d67a5a2e75b80c21084b8346"
+LABEL org.opencontainers.image.revision="3a0b5f237a641f41d7bc01cf5be01cc44f1acab5"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
