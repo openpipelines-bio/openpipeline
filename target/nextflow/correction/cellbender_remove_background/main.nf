@@ -3732,7 +3732,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/correction/cellbender_remove_background",
     "viash_version" : "0.9.7",
-    "git_commit" : "3a0b5f237a641f41d7bc01cf5be01cc44f1acab5",
+    "git_commit" : "dc9989eebc3fead9ad5bb35c805eae7213f2b87d",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
