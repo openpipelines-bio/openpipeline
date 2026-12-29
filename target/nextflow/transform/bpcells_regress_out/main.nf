@@ -3457,7 +3457,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/transform/bpcells_regress_out",
     "viash_version" : "0.9.7",
-    "git_commit" : "dc9989eebc3fead9ad5bb35c805eae7213f2b87d",
+    "git_commit" : "c7dc7415e2431b7c0ab5ce6f2f910484896df3c0",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
