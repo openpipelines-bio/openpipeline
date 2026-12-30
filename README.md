@@ -30,15 +30,15 @@ need to execute in a workflow context.
 In terms of workflows, the following functionality is provided:
 
 - Demultiplexing: conversion of raw sequencing data to FASTQ objects.
-- [Ingestion](https://openpipelines.bio/fundamentals/architecture.html#sec-ingestion):
+- [Ingestion](https://openpipelines.bio/overview/#ingestion):
   Read mapping and generating a count matrix.
 - [Single sample
-  processing](https://openpipelines.bio/fundamentals/architecture.html#sec-single-sample):
+  processing](https://openpipelines.bio/overview/#process-samples):
   cell filtering and doublet detection.
 - [Multisample
-  processing](https://openpipelines.bio/fundamentals/architecture.html#sec-multisample-processing):
+  processing](https://openpipelines.bio/overview/#process-samples):
   Count transformation, normalization, QC metric calulations.
-- [Integration](https://openpipelines.bio/fundamentals/architecture.html#sec-intergration):
+- [Integration](https://openpipelines.bio/overview/#integration):
   Clustering, integration and batch correction using single and
   multimodal methods.
 - Downstream analysis workflows
@@ -89,7 +89,7 @@ are located at `target/nextflow/workflows`, while components that
 execute individual workflow steps are
 
 A reference of workflows and modules is also provided in the
-[documentation](https://openpipelines.bio/components/).
+[documentation](https://openpipelines.bio/reference/).
 
 ### Retrieving a list of a workflow parameters
 
@@ -97,7 +97,7 @@ A list of workflows arguments can be consulted in multiple ways:
 
 - On [Viash Hub](https://www.viash-hub.com/packages/openpipeline/latest)
 - In the [reference
-  documentation](https://openpipelines.bio/components/)
+  documentation](https://openpipelines.bio/reference/)
 - The config YAML file lists the argument for each workflow and
   component
 - In the `target/nextflow` folder, a nextflow schema JSON file
