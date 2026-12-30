@@ -3266,7 +3266,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/convert/from_bd_to_10x_molecular_barcode_tags",
     "viash_version" : "0.9.7",
-    "git_commit" : "c7dc7415e2431b7c0ab5ce6f2f910484896df3c0",
+    "git_commit" : "3ff2b1b3a04328e88e8205d0d23d8e2e25f58996",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {
