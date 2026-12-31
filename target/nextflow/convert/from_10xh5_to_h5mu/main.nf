@@ -3453,7 +3453,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline/openpipeline/target/nextflow/convert/from_10xh5_to_h5mu",
     "viash_version" : "0.9.7",
-    "git_commit" : "3ff2b1b3a04328e88e8205d0d23d8e2e25f58996",
+    "git_commit" : "ba8f7807f8212a67c005260b5970234b0d7febcd",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline"
   },
   "package_config" : {

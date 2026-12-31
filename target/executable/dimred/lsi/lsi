@@ -459,9 +459,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Sarah Ouologuem, Vladimir Shitov"
 LABEL org.opencontainers.image.description="Companion container for running component dimred lsi"
-LABEL org.opencontainers.image.created="2026-12-30T09:44:08Z"
+LABEL org.opencontainers.image.created="2026-12-31T09:44:21Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline"
-LABEL org.opencontainers.image.revision="3ff2b1b3a04328e88e8205d0d23d8e2e25f58996"
+LABEL org.opencontainers.image.revision="ba8f7807f8212a67c005260b5970234b0d7febcd"
 LABEL org.opencontainers.image.version="integration_build"
 
 VIASHDOCKER
